@@ -91,7 +91,19 @@
       '<tr><td class="mono">' + hhmm(e.at) + '</td><td>' + esc(e.type) + '</td><td class="mono">' + esc(e.phone || 'QR') + '</td><td class="mono">' + esc(e.ip || '–') + '</td></tr>').join('') || '<tr><td colspan="4" class="muted">Rien pour l’instant.</td></tr>'
 
     $('logsPre').textContent = o.logs.map((l) => hhmm(l.at) + ' [' + l.level + '] ' + l.msg).join('\n') || 'Aucun log.'
-    $('cfgLine').textContent = 'Stockage : ' + o.storage + ' · captcha : ' + (o.captchaEnabled ? '✅ actif' : '⛔ désactivé') +
+  async function loadFailures() {
+    try {
+      const list = await api('/api/admin/failures')
+      $('failBody').innerHTML = list.length
+        ? list.map((f) => '<tr><td class="mono">' + esc(f.ip) + '</td><td>' + f.attempts + '</td><td>' +
+            (f.locked ? '<span class="tag-st st-failed">Verrouillée</span>' : '<span class="tag-st st-connected">OK</span>') + '</td><td>' +
+            (f.locked ? '<button class="btn btn-ghost btn-sm" data-unlock="' + esc(f.ip) + '" type="button">Déverrouiller</button>' : '') + '</td></tr>').join('')
+        : '<tr><td colspan="4" class="muted">Aucune tentative récente.</td></tr>'
+    } catch {}
+  }
+  loadFailures()
+
+  $('cfgLine').textContent = 'Stockage : ' + o.storage + ' · captcha : ' + (o.captchaEnabled ? '✅ actif' : '⛔ désactivé') +
       ' · fenêtre code/QR : ' + Math.round(o.ttls.pairTtlMs / 60000) + ' min · SESSION_ID copiable : ' + Math.round(o.ttls.sessionTtlMs / 60000) + ' min · socket fermé après : ' + Math.round(o.ttls.socketGraceMs / 1000) + ' s'
 
     const bl = o.blacklist
@@ -132,16 +144,34 @@
     try { await api('/api/admin/kill', { method: 'POST', body: { id: b.dataset.kill } }); toast('Session tuée.'); refresh() }
     catch (err) { toast(err.message, false) }
   })
+  $('failBody').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-unlock]')
+    if (!b) return
+    try { await api('/api/admin/unlock', { method: 'POST', body: { ip: b.dataset.unlock } }); toast('IP déverrouillée.'); loadFailures() }
+    catch (err) { toast(err.message, false) }
+  })
   $('blAdd').addEventListener('click', async () => {
     const value = $('blValue').value.trim()
     if (!value) return
     try { await api('/api/admin/blacklist', { method: 'POST', body: { action: 'add', type: $('blType').value, value } }); $('blValue').value = ''; toast('Bloqué.'); refresh() }
     catch (err) { toast(err.message, false) }
   })
+  $('failBody').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-unlock]')
+    if (!b) return
+    try { await api('/api/admin/unlock', { method: 'POST', body: { ip: b.dataset.unlock } }); toast('IP déverrouillée.'); loadFailures() }
+    catch (err) { toast(err.message, false) }
+  })
   $('blList').addEventListener('click', async (e) => {
     const b = e.target.closest('[data-bl]')
     if (!b) return
     try { await api('/api/admin/blacklist', { method: 'POST', body: { action: 'remove', type: b.dataset.bl, value: b.dataset.v } }); toast('Débloqué.'); refresh() }
+    catch (err) { toast(err.message, false) }
+  })
+  $('failBody').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-unlock]')
+    if (!b) return
+    try { await api('/api/admin/unlock', { method: 'POST', body: { ip: b.dataset.unlock } }); toast('IP déverrouillée.'); loadFailures() }
     catch (err) { toast(err.message, false) }
   })
 
