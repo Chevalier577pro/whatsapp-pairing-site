@@ -47,21 +47,48 @@ export function createSiteServer({ pool, kv, config, log }) {
   const logs = []
   const note = (level, msg) => { logs.push({ at: Date.now(), level, msg }); if (logs.length > 150) logs.shift() }
   pool.on('event', (ev) => { stats.record(ev); note(ev.type === 'failed' ? 'warn' : 'info', ev.type + ' · ' + (ev.phone || 'QR') + ' · ' + ev.ip) })
-  const failures = new Map()
-  function checkBruteForce(ip) { const f = failures.get(ip); if (f && f.until > Date.now() && f.count >= 10) throw new HttpError(429, 'Trop de tentatives. Réessaie dans 10 minutes.') }
-  function noteFailure(ip) {
-    const now = Date.now(); const f = failures.get(ip)
-    if (!f || f.until < now) failures.set(ip, { count: 1, until: now + 10 * 60_000 }); else f.count++
-    if (failures.size > 1000) failures.delete(failures.keys().next().value)
+  // ── Anti force brute renforcé : par IP (exponentiel) + verrou global + journal ──
+  const ipHits = new Map()
+  let globalFails = []
+  let globalLockUntil = 0
+  const securityEvents = []
+  const secNote = (type, ip, detail) => {
+    securityEvents.push({ at: Date.now(), type, ip, detail: detail || '' })
+    if (securityEvents.length > 100) securityEvents.shift()
+    note('warn', 'sécurité · ' + type + ' · ' + ip + (detail ? ' · ' + detail : ''))
   }
+  function ipOf(req) {
+    const fwd = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()
+    const ip = fwd || req.socket?.remoteAddress || '?'
+    return /^[0-9a-fA-F:.]+$/.test(ip) ? ip : (req.socket?.remoteAddress || '?')
+  }
+  function checkLock(ip) {
+    const now = Date.now()
+    if (globalLockUntil > now) throw new HttpError(429, 'Trop de tentatives sur le site. Réessaie dans ' + Math.ceil((globalLockUntil - now) / 60000) + ' min.')
+    const h = ipHits.get(ip)
+    if (h && h.lockUntil > now) throw new HttpError(429, 'Trop de tentatives. Réessaie dans ' + Math.ceil((h.lockUntil - now) / 60000) + ' min.')
+  }
+  function recordFail(ip, why) {
+    const now = Date.now()
+    const h = ipHits.get(ip) || { count: 0, lockUntil: 0 }
+    h.count++
+    if (h.count >= 5) h.lockUntil = now + Math.min(60 * 60_000, 60_000 * 2 ** (h.count - 5))
+    ipHits.set(ip, h)
+    if (ipHits.size > 2000) ipHits.delete(ipHits.keys().next().value)
+    globalFails = globalFails.filter((t) => now - t < 10 * 60_000)
+    globalFails.push(now)
+    if (globalFails.length >= 25) { globalLockUntil = now + 15 * 60_000; secNote('verrou-global', ip, '25 échecs en 10 min') }
+    secNote('echec-login', ip, why || '')
+  }
+  function recordSuccess(ip) { ipHits.delete(ip); globalFails = []; globalLockUntil = 0 }
   function isAdmin(req) {
     if (!config.adminPassword) return false
     let given = String(req.headers['x-admin-password'] || '')
     if (!given) return false
     try { given = decodeURIComponent(given) } catch {}
-    const ip = clientIp(req); checkBruteForce(ip)
+    const ip = ipOf(req); checkLock(ip)
     if (safeEqual(given, config.adminPassword)) return true
-    noteFailure(ip); return false
+    recordFail(ip, 'entête'); return false
   }
   function requireAdmin(req) {
     if (!config.adminPassword) throw new HttpError(403, 'ADMIN_PASSWORD non défini : page admin désactivée.')
@@ -126,30 +153,31 @@ export function createSiteServer({ pool, kv, config, log }) {
       }
       case 'POST /api/admin/login': {
         if (!config.adminPassword) return send(res, 200, { ok: false, disabled: true })
-        const ip = clientIp(req); checkBruteForce(ip)
-        const { password } = await readJson(req)
-        if (!password || !safeEqual(password, config.adminPassword)) { noteFailure(ip); throw new HttpError(401, 'Mot de passe incorrect.') }
-        failures.delete(ip)
-        return send(res, 200, { ok: true })
-      }
-      case 'GET /api/admin/failures': {
-        requireAdmin(req)
-        const list = [...failures.entries()].map(([ip, f]) => ({
-          ip,
-          attempts: f.count,
-          locked: f.locked && f.until > Date.now(),
-          lockedUntil: f.locked ? f.until : null,
-        }))
-        return send(res, 200, list)
-      }
-      case 'POST /api/admin/unlock': {
-        requireAdmin(req)
-        const { ip } = await readJson(req)
-        if (ip && failures.has(ip)) {
-          failures.delete(ip)
-          note('info', `IP ${ip} déverrouillée manuellement`)
+        const ip = ipOf(req)
+        checkLock(ip)
+        const { password, captcha } = await readJson(req)
+        if (captchaEnabled) {
+          const v = await verifyTurnstile({ secret: config.turnstileSecret, token: captcha, ip })
+          if (!v.success) { recordFail(ip, 'captcha'); throw new HttpError(400, 'Captcha invalide : recoche la case et réessaie.') }
         }
+        if (!password || !safeEqual(password, config.adminPassword)) {
+          await new Promise((r) => setTimeout(r, 700))
+          recordFail(ip, 'mot de passe')
+          throw new HttpError(401, 'Mot de passe incorrect.')
+        }
+        recordSuccess(ip)
         return send(res, 200, { ok: true })
+      }
+      case 'GET /api/admin/bot': {
+        requireAdmin(req)
+        if (!config.ownerBotUrl) return send(res, 200, { configured: false })
+        try {
+          const r = await fetch(config.ownerBotUrl.replace(/\/+$/, '') + '/health', { signal: AbortSignal.timeout(8000) })
+          const d = await r.json().catch(() => ({}))
+          return send(res, 200, { configured: true, reachable: r.ok, status: d.status || null, uptime: d.uptime ?? null, connected: d.status === 'connected' })
+        } catch {
+          return send(res, 200, { configured: true, reachable: false, status: null, uptime: null, connected: false })
+        }
       }
       case 'GET /api/admin/overview': {
         requireAdmin(req)
@@ -158,6 +186,8 @@ export function createSiteServer({ pool, kv, config, log }) {
           memoryGuardMb: config.memoryGuardMb, captchaEnabled, storage: kv.kind,
           active: pool.adminList(), totals: stats.totals(), days: stats.days(14), events: stats.events(100),
           blacklist: blacklist(), logs: logs.slice(-120).reverse(),
+          ownerBotUrl: config.ownerBotUrl || null,
+          security: { globalLocked: globalLockUntil > Date.now(), globalLockUntil, recentFails: globalFails.length, events: securityEvents.slice(-50).reverse() },
           ttls: { pairTtlMs: config.pairTtlMs, sessionTtlMs: config.sessionTtlMs, socketGraceMs: config.socketGraceMs },
         })
       }
