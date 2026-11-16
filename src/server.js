@@ -132,6 +132,25 @@ export function createSiteServer({ pool, kv, config, log }) {
         failures.delete(ip)
         return send(res, 200, { ok: true })
       }
+      case 'GET /api/admin/failures': {
+        requireAdmin(req)
+        const list = [...failures.entries()].map(([ip, f]) => ({
+          ip,
+          attempts: f.count,
+          locked: f.locked && f.until > Date.now(),
+          lockedUntil: f.locked ? f.until : null,
+        }))
+        return send(res, 200, list)
+      }
+      case 'POST /api/admin/unlock': {
+        requireAdmin(req)
+        const { ip } = await readJson(req)
+        if (ip && failures.has(ip)) {
+          failures.delete(ip)
+          note('info', `IP ${ip} déverrouillée manuellement`)
+        }
+        return send(res, 200, { ok: true })
+      }
       case 'GET /api/admin/overview': {
         requireAdmin(req)
         return send(res, 200, {
