@@ -1,0 +1,23 @@
+{
+  "name": "whatsapp-pairing-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site d'appairage public multi-utilisateurs : génère des SESSION_ID pour le bot WhatsApp IA (chacun héberge son propre bot). Page admin privée.",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node test/smoke.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.0.0-rc.3",
+    "mongodb": "^6.10.0",
+    "pino": "^9.6.0",
+    "qrcode": "^1.5.4"
+  },
+  "license": "MIT"
+}
