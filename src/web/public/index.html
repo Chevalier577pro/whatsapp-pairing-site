@@ -271,18 +271,94 @@
     </div>
   </section>
   <section id="guide" class="section">
-    <div class="container">
-      <div class="section-head" data-reveal>
-        <p class="kicker">Installation gratuite</p>
-        <h2>Ton propre bot en <span class="grad">5 étapes</span></h2>
-        <p class="lead">Le bot est open source : tu l'héberges chez toi (Render gratuit), avec ta propre clé NVIDIA. Ce site ne fait que l'appairage.</p>
-      </div>
-      <div class="guide">
-        <ol class="timeline">
-          <li data-reveal><span class="tl-dot">1</span><div class="tl-card glass"><h3>Clé API NVIDIA</h3><p>Crée un compte sur <a href="https://build.nvidia.com" target="_blank" rel="noopener noreferrer">build.nvidia.com</a>, ouvre un modèle (ex. <i>Nemotron 3 Nano Omni</i>) → <b>Get API Key</b> → copie la clé <code>nvapi-…</code>. C'est ta clé : tes requêtes, tes quotas.</p></div></li>
-          <li data-reveal><span class="tl-dot">2</span><div class="tl-card glass"><h3>Ton SESSION_ID (ce site !)</h3><p>Entre ton numéro, valide le captcha, saisis le code dans WhatsApp, puis <b>copie le SESSION_ID</b>. Refais l'appairage autant de fois que nécessaire.</p><a class="btn btn-ghost btn-sm" href="#connect">Créer mon SESSION_ID →</a></div></li>
-          <li data-reveal><span class="tl-dot">3</span><div class="tl-card glass"><h3>Le code sur GitHub</h3><p>Le bot est public : <a id="repoLink" href="https://github.com/Chevalier577pro/WhatsApp-ai-bot" target="_blank" rel="noopener noreferrer">ouvre le dépôt</a> et clique sur <b>Use this template</b> (ou <b>Fork</b>) pour avoir ta copie.</p><div class="codeblock"><pre id="gitCmds"></pre><button class="copy-btn" type="button" data-copy-from="gitCmds">Copier</button></div></div></li>
-          <li data-reveal><span class="tl-dot">4</span><div class="tl-card glass"><h3>Déploiement sur Render</h3><p>Sur <a href="https://render.com" target="_blank" rel="noopener noreferrer">render.com</a> : <b>New → Blueprint</b>, choisis ton dépôt. Render lit <code>render.yaml</code>. Prépare les variables ici 👇</p>
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="kicker">Installation ultra-détaillée</p>
+      <h2>Ton propre bot en <span class="grad">5 étapes</span> (même si tu es nul en informatique)</h2>
+      <p class="lead">Suis chaque étape dans l'ordre. Prends ton temps, c'est gratuit et ça marche du premier coup.</p>
+    </div>
+    <div class="guide">
+      <ol class="timeline">
+        <li data-reveal>
+          <span class="tl-dot">1</span>
+          <div class="tl-card glass">
+            <h3>🔑 Étape 1 : Obtenir ta clé API NVIDIA (5 minutes)</h3>
+            <p><b>Qu'est-ce que c'est ?</b> C'est comme un mot de passe qui permet au bot de parler à l'IA NVIDIA. C'est gratuit pour un usage personnel.</p>
+            <p><b>Comment faire :</b></p>
+            <ol style="margin:10px 0 10px 20px">
+              <li>Va sur <a href="https://build.nvidia.com" target="_blank">build.nvidia.com</a></li>
+              <li>Clique sur <b>Sign In</b> (en haut à droite) → crée un compte gratuit avec ton email</li>
+              <li>Une fois connecté, clique sur <b>Nemotron</b> ou n'importe quel modèle</li>
+              <li>Clique sur le bouton bleu <b>Get API Key</b></li>
+              <li>Clique sur <b>Generate Key</b> → donne-lui un nom (ex: "mon-bot")</li>
+              <li><b>COPIE la clé</b> qui commence par <code>nvapi-</code> (elle fait ~50 caractères)</li>
+              <li><b>⚠️ GARDE-LA PRÉCIEUSEMENT</b> dans un bloc-notes, tu en auras besoin à l'étape 4</li>
+            </ol>
+            <p class="muted" style="font-size:13px">💡 Tu ne la reverras plus jamais après cette étape. Si tu la perds, tu devras en générer une nouvelle.</p>
+          </div>
+        </li>
+        <li data-reveal>
+          <span class="tl-dot">2</span>
+          <div class="tl-card glass">
+            <h3>📱 Étape 2 : Créer ton SESSION_ID (2 minutes)</h3>
+            <p><b>Tu es déjà ici !</b> Remonte en haut de cette page et clique sur <b>Créer mon SESSION_ID</b>.</p>
+            <p><b>Comment faire :</b></p>
+            <ol style="margin:10px 0 10px 20px">
+              <li>Choisis ton pays dans la liste (France par défaut)</li>
+              <li>Entre ton numéro de téléphone WhatsApp <b>sans le 0 du début</b> (ex: 612345678 pour 06 12 34 56 78)</li>
+              <li>Clique sur <b>Obtenir mon code</b> → un code à 8 caractères s'affiche</li>
+              <li>Sur ton téléphone : <b>WhatsApp → Réglages → Appareils connectés → Connecter un appareil → Connecter avec un numéro de téléphone</b></li>
+              <li>Saisis le code affiché ici</li>
+              <li>Attends 10-20 secondes → ton SESSION_ID s'affiche (ça commence par <code>WAI~</code>)</li>
+              <li><b>COPIE le SESSION_ID complet</b> (bouton 📋) et garde-le précieusement</li>
+            </ol>
+            <p class="muted" style="font-size:13px">💡 Ce SESSION_ID donne accès à ton WhatsApp. Ne le partage JAMAIS et ne le mets JAMAIS sur GitHub.</p>
+          </div>
+        </li>
+        <li data-reveal>
+          <span class="tl-dot">3</span>
+          <div class="tl-card glass">
+            <h3>🐙 Étape 3 : Copier le code du bot sur GitHub (3 minutes)</h3>
+            <p><b>Qu'est-ce que GitHub ?</b> C'est comme un Google Drive pour les programmeurs. On va y copier le code du bot.</p>
+            <p><b>Comment faire :</b></p>
+            <ol style="margin:10px 0 10px 20px">
+              <li>Va sur <a href="https://github.com/Chevalier577pro/WhatsApp-ai-bot" target="_blank">github.com/Chevalier577pro/WhatsApp-ai-bot</a></li>
+              <li>Si tu n'as pas de compte GitHub : clique sur <b>Sign up</b> (en haut à droite) → crée un compte gratuit</li>
+              <li>Une fois connecté, clique sur le bouton vert <b>Use this template</b> (en haut à droite)</li>
+              <li>Clique sur <b>Create a new repository</b></li>
+              <li>Donne un nom à ton dépôt (ex: <code>mon-bot-whatsapp</code>)</li>
+              <li>Choisis <b>Private</b> (⚠️ IMPORTANT : ton code contient des infos sensibles)</li>
+              <li>Clique sur <b>Create repository from template</b></li>
+              <li>Attends 10 secondes → ton dépôt est créé !</li>
+            </ol>
+            <p class="muted" style="font-size:13px">💡 Tu viens de créer ta propre copie du code du bot. Tu es le seul à y avoir accès.</p>
+          </div>
+        </li>
+        <li data-reveal>
+          <span class="tl-dot">4</span>
+          <div class="tl-card glass">
+            <h3>🚀 Étape 4 : Déployer le bot sur Render (5 minutes)</h3>
+            <p><b>Qu'est-ce que Render ?</b> C'est un ordinateur gratuit dans le cloud qui va faire tourner ton bot 24h/24.</p>
+            <p><b>Comment faire :</b></p>
+            <ol style="margin:10px 0 10px 20px">
+              <li>Va sur <a href="https://render.com" target="_blank">render.com</a></li>
+              <li>Clique sur <b>Get Started</b> → <b>Sign Up</b> → crée un compte gratuit (utilise ton compte GitHub, c'est plus rapide)</li>
+              <li>Une fois connecté, clique sur <b>New +</b> (en haut à droite) → <b>Web Service</b></li>
+              <li>Clique sur <b>Connect</b> à côté de ton dépôt GitHub (ex: <code>mon-bot-whatsapp</code>)</li>
+              <li>Render détecte automatiquement les paramètres → ne change rien</li>
+              <li>Descends jusqu'à <b>Environment Variables</b> et clique sur <b>Add Environment Variable</b></li>
+              <li>Ajoute ces variables une par une (clique sur <b>Add Environment Variable</b> à chaque fois) :
+                <ul style="margin:10px 0 10px 20px">
+                  <li><b>NVIDIA_API_KEY</b> = ta clé NVIDIA (celle de l'étape 1, commence par <code>nvapi-</code>)</li>
+                  <li><b>SESSION_ID</b> = ton SESSION_ID (celui de l'étape 2, commence par <code>WAI~</code>)</li>
+                  <li><b>OWNER_NAME</b> = ton prénom (ex: Alexandre)</li>
+                  <li><b>BOT_NAME</b> = le nom de ton bot (ex: Chevalier577bot)</li>
+                </ul>
+              </li>
+              <li>Clique sur <b>Create Web Service</b> (bouton bleu en bas)</li>
+              <li>Attends 2-4 minutes → le bot se déploie automatiquement !</li>
+            </ol>
+            <p class="muted" style="font-size:13px">💡 Tu peux générer les variables d'environnement automatiquement avec le formulaire ci-dessous 👇</p>
             <div class="envgen">
               <div class="envgen-form">
                 <label>Nom du bot <input id="envBot" value="Nova" maxlength="40" autocomplete="off"></label>
@@ -290,18 +366,73 @@
                 <label>Fuseau horaire <input id="envTz" value="Europe/Paris" maxlength="60" autocomplete="off"></label>
               </div>
               <div class="codeblock"><pre id="envOut"></pre><button class="copy-btn" type="button" data-copy-from="envOut">Copier</button></div>
-              <p class="field-hint">Rien n'est envoyé : tout est généré dans ton navigateur. Ajoute ta clé NVIDIA à la main.</p>
-            </div></div></li>
-          <li data-reveal><span class="tl-dot">5</span><div class="tl-card glass"><h3>C'est parti ✅</h3><p>Le bot se connecte tout seul. Envoie <code><span class="js-prefix">.</span>ai</code> dans « Moi » pour ton IA privée, ou <code><span class="js-prefix">.</span>menu</code> pour tout régler. Si la session saute : reviens ici, refais l'appairage, remplace <code>SESSION_ID</code>.</p></div></li>
-        </ol>
-        <div class="extras">
-          <div class="extra glass" data-reveal><h3>💾 Garder la mémoire</h3><p>Sur Render gratuit, le disque est effacé à chaque redémarrage. Un cluster <b>MongoDB Atlas M0</b> gratuit garde réglages et mémoire : ajoute <code>MONGODB_URI</code> à ton service.</p></div>
-          <div class="extra glass" data-reveal><h3>😴 Rester éveillé</h3><p>Ton bot se rend visite tout seul toutes les 10 minutes. En plus : une sonde <a href="https://uptimerobot.com" target="_blank" rel="noopener noreferrer">UptimeRobot</a> sur <code>https://ton-bot.onrender.com/health</code> toutes les 5 minutes.</p></div>
-          <div class="extra glass" data-reveal><h3>🍪 YouTube bloque ?</h3><p>Pour <code><span class="js-prefix">.</span>song</code> / <code><span class="js-prefix">.</span>video</code> : exporte tes cookies YouTube (<code>cookies.txt</code>) en <b>Secret File</b> sur ton service Render (ou <code>YT_COOKIES</code>).</p></div>
+              <p class="field-hint">Copie ce texte dans Render → Environment Variables (une variable par ligne, format : <code>NOM=valeur</code>)</p>
+            </div>
+          </div>
+        </li>
+        <li data-reveal>
+          <span class="tl-dot">5</span>
+          <div class="tl-card glass">
+            <h3>✅ Étape 5 : C'est parti !</h3>
+            <p><b>Félicitations !</b> Ton bot est en ligne et connecté à ton WhatsApp.</p>
+            <p><b>Pour l'utiliser :</b></p>
+            <ul style="margin:10px 0 10px 20px">
+              <li>Ouvre WhatsApp sur ton téléphone</li>
+              <li>Va dans ta discussion avec toi-même ("Moi")</li>
+              <li>Envoie <code>.ai</code> → ton IA privée est activée !</li>
+              <li>Envoie <code>.menu</code> → voir toutes les options</li>
+              <li>Envoie <code>.help</code> → liste complète des commandes</li>
+            </ul>
+            <p><b>Problèmes ?</b></p>
+            <ul style="margin:10px 0 10px 20px">
+              <li><b>Le bot ne répond pas :</b> vérifie que <code>NVIDIA_API_KEY</code> est correcte dans Render</li>
+              <li><b>Le bot est déconnecté :</b> refais l'étape 2 et remplace <code>SESSION_ID</code> dans Render</li>
+              <li><b>Le bot s'endort :</b> ajoute une sonde UptimeRobot sur <code>https://ton-bot.onrender.com/health</code> (tuto dans la FAQ)</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+      <div class="extras">
+        <div class="extra glass" data-reveal>
+          <h3>💾 Garder la mémoire (recommandé)</h3>
+          <p>Par défaut, le bot oublie tout quand il redémarre. Pour garder tes réglages et l'historique des conversations :</p>
+          <ol style="margin:10px 0 10px 20px">
+            <li>Crée un compte gratuit sur <a href="https://mongodb.com/cloud/atlas/register" target="_blank">MongoDB Atlas</a></li>
+            <li>Crée un cluster gratuit (M0)</li>
+            <li>Clique sur <b>Connect</b> → <b>Connect your application</b> → copie la chaîne de connexion</li>
+            <li>Dans Render → Environment Variables → ajoute <code>MONGODB_URI</code> = la chaîne de connexion</li>
+            <li>Redéploie le bot</li>
+          </ol>
+        </div>
+        <div class="extra glass" data-reveal>
+          <h3>😴 Rester éveillé 24h/24</h3>
+          <p>Render gratuit s'endort après 15 min sans visite. Le bot se réveille tout seul, mais pour être sûr :</p>
+          <ol style="margin:10px 0 10px 20px">
+            <li>Va sur <a href="https://uptimerobot.com" target="_blank">uptimerobot.com</a> → crée un compte gratuit</li>
+            <li>Clique sur <b>+ Add New Monitor</b></li>
+            <li>Monitor Type : <b>HTTP(s)</b></li>
+            <li>Friendly Name : <b>Mon Bot</b></li>
+            <li>URL : <code>https://ton-bot.onrender.com/health</code> (remplace par l'URL de ton service Render)</li>
+            <li>Monitoring Interval : <b>5 minutes</b></li>
+            <li>Clique sur <b>Create Monitor</b></li>
+          </ol>
+        </div>
+        <div class="extra glass" data-reveal>
+          <h3>🍪 YouTube bloque ?</h3>
+          <p>Pour <code>.song</code> et <code>.video</code>, YouTube peut bloquer le serveur. Solution :</p>
+          <ol style="margin:10px 0 10px 20px">
+            <li>Sur ton ordinateur, connecte-toi à YouTube</li>
+            <li>Installe l'extension <b>Get cookies.txt LOCALLY</b> (Chrome/Firefox)</li>
+            <li>Va sur youtube.com → clique sur l'extension → <b>Export</b> → enregistre <code>cookies.txt</code></li>
+            <li>Dans Render → ton service → <b>Secret Files</b> → <b>Add Secret File</b></li>
+            <li>Nom : <code>cookies.txt</code> → colle le contenu du fichier → <b>Add File</b></li>
+            <li>Redéploie le bot</li>
+          </ol>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
   <section id="faq" class="section">
     <div class="container narrow">
       <div class="section-head" data-reveal><p class="kicker">FAQ & dépannage</p><h2>Une question ? <span class="grad">La réponse est ici.</span></h2></div>
