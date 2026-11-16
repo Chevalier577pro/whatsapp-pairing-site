@@ -64,6 +64,17 @@
     </div>
 
     <div class="panel glass">
+      <h2>ℹ️ Pourquoi je ne vois pas mon bot connecté ?</h2>
+      <p class="muted" style="font-size:14px;line-height:1.6">
+        Cette page affiche uniquement les <b>sessions d'appairage en cours</b> (code/QR en attente sur CE site).<br>
+        Ton bot connecté tourne sur un <b>autre service Render</b> → il n'apparaît pas ici.<br><br>
+        <b>Pour vérifier que ton bot est connecté :</b><br>
+        • Va sur l'URL de ton service bot (ex: <code>https://mon-bot.onrender.com</code>)<br>
+        • Ou envoie <code>.statut</code> dans ta discussion "Moi" sur WhatsApp
+      </p>
+    </div>
+
+    <div class="panel glass">
       <h2>📡 Sessions en direct <small class="muted">(numéros masqués · rien n'est stocké)</small></h2>
       <div style="overflow:auto"><table>
         <thead><tr><th>Numéro</th><th>IP</th><th>Statut</th><th>Depuis</th><th>Expire dans</th><th></th></tr></thead>
@@ -86,6 +97,15 @@
       </div>
       <p class="muted" style="font-size:12px">Un numéro bloqué ne peut plus demander de code ; une IP bloquée ne peut plus rien faire.</p>
       <div id="blList"></div>
+    </div>
+
+    <div class="panel glass">
+      <h2>🔒 Tentatives de connexion admin</h2>
+      <div style="overflow:auto;max-height:200px"><table>
+        <thead><tr><th>IP</th><th>Tentatives</th><th>Statut</th><th></th></tr></thead>
+        <tbody id="failBody"><tr><td colspan="4" class="muted">Aucune tentative récente.</td></tr></tbody>
+      </table></div>
+      <p class="muted" style="font-size:12px">Après 5 tentatives échouées, l'IP est verrouillée 15 minutes.</p>
     </div>
 
     <div class="panel glass">
