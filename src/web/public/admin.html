@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Admin · Appairage WhatsApp</title>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=1">
+<link rel="stylesheet" href="/assets/style.css?v=3">
 <style>
   body{padding-top:30px}
   .adm{max-width:1100px;margin:0 auto;padding:0 18px 60px;display:grid;gap:18px}
@@ -31,6 +31,12 @@
   .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   .adm h2{font-size:18px;margin:0 0 10px}
   .login{max-width:420px;margin:8vh auto 0}
+  .botcard{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .botdot{width:14px;height:14px;border-radius:50%;background:var(--muted);flex:none}
+  .botdot.on{background:var(--green);box-shadow:0 0 12px var(--green)}
+  .botdot.off{background:var(--red)}
+  .captcha-box{margin:12px 0;min-height:10px}
+  .sec-lock{padding:10px 14px;border-radius:12px;background:rgba(241,92,109,.12);color:var(--red);font-weight:600;margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -47,15 +53,25 @@
   <div class="panel glass login" id="loginPane">
     <div class="pane-ico">🔒</div>
     <h3>Espace administrateur</h3>
-    <p class="muted">Réservé au propriétaire du site (variable <code>ADMIN_PASSWORD</code>).</p>
+    <p class="muted">Réservé au propriétaire du site (variable <code>ADMIN_PASSWORD</code>). Protégé contre la force brute.</p>
     <div class="field"><input id="admPwd" type="password" placeholder="Mot de passe admin" autocomplete="current-password"><button class="field-btn" id="admEye" type="button" aria-label="Afficher">👁</button></div>
+    <div class="captcha-box"><div id="admCaptcha"></div></div>
     <button id="admLogin" class="btn btn-primary btn-block" type="button">Déverrouiller</button>
     <div id="admMsg" class="msg" role="status"></div>
   </div>
 
   <div id="dashPane" class="hidden" style="display:grid;gap:18px">
+    <div class="panel glass">
+      <h2>🤖 Mon bot</h2>
+      <div class="botcard">
+        <span class="botdot" id="botDot"></span>
+        <div><b id="botState">…</b><p class="muted" id="botDetail" style="margin:2px 0 0"></p></div>
+      </div>
+      <p class="muted" style="font-size:12px;margin-top:10px">ℹ️ « Sessions en direct » ci-dessous = appairages en cours <b>sur ce site</b> (éphémères). Ton bot connecté tourne sur son propre service : c'est cet encart qui le montre.</p>
+    </div>
+
     <div class="adm-grid">
-      <div class="kpi glass"><b id="kActive">0</b><span>appairages en cours</span></div>
+      <div class="kpi glass"><b id="kActive">0</b><span>appairages en cours (ce site)</span></div>
       <div class="kpi glass"><b id="kLive">0</b><span>sessions en RAM</span></div>
       <div class="kpi glass"><b id="kToday">0</b><span>SESSION_ID créés aujourd'hui</span></div>
       <div class="kpi glass"><b id="kTotal">0</b><span>SESSION_ID créés (total)</span></div>
@@ -64,14 +80,13 @@
     </div>
 
     <div class="panel glass">
-      <h2>ℹ️ Pourquoi je ne vois pas mon bot connecté ?</h2>
-      <p class="muted" style="font-size:14px;line-height:1.6">
-        Cette page affiche uniquement les <b>sessions d'appairage en cours</b> (code/QR en attente sur CE site).<br>
-        Ton bot connecté tourne sur un <b>autre service Render</b> → il n'apparaît pas ici.<br><br>
-        <b>Pour vérifier que ton bot est connecté :</b><br>
-        • Va sur l'URL de ton service bot (ex: <code>https://mon-bot.onrender.com</code>)<br>
-        • Ou envoie <code>.statut</code> dans ta discussion "Moi" sur WhatsApp
-      </p>
+      <h2>🔐 Sécurité</h2>
+      <div id="secLock"></div>
+      <p class="muted" style="font-size:12px">Échecs de login récents (10 min) : <b id="secFails">0</b> · verrou global après 25 échecs · blocage exponentiel par IP dès 5 échecs.</p>
+      <div style="overflow:auto;max-height:200px"><table>
+        <thead><tr><th>Heure</th><th>Type</th><th>IP</th><th>Détail</th></tr></thead>
+        <tbody id="secBody"></tbody>
+      </table></div>
     </div>
 
     <div class="panel glass">
@@ -100,15 +115,6 @@
     </div>
 
     <div class="panel glass">
-      <h2>🔒 Tentatives de connexion admin</h2>
-      <div style="overflow:auto;max-height:200px"><table>
-        <thead><tr><th>IP</th><th>Tentatives</th><th>Statut</th><th></th></tr></thead>
-        <tbody id="failBody"><tr><td colspan="4" class="muted">Aucune tentative récente.</td></tr></tbody>
-      </table></div>
-      <p class="muted" style="font-size:12px">Après 5 tentatives échouées, l'IP est verrouillée 15 minutes.</p>
-    </div>
-
-    <div class="panel glass">
       <h2>🕓 Derniers évènements</h2>
       <div style="overflow:auto;max-height:300px"><table>
         <thead><tr><th>Heure</th><th>Type</th><th>Numéro</th><th>IP</th></tr></thead>
@@ -124,6 +130,6 @@
   </div>
 </div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
-<script src="/assets/admin.js?v=1" defer></script>
+<script src="/assets/admin.js?v=3" defer></script>
 </body>
 </html>
