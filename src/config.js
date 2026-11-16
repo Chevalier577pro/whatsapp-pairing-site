@@ -30,6 +30,7 @@ export const config = Object.freeze({
   botName: env('BOT_NAME', 'Nova'),
   prefix: env('PREFIX', '.'),
   externalUrl: env('RENDER_EXTERNAL_URL', env('PUBLIC_URL')).replace(/\/+$/, ''),
+  ownerBotUrl: env('OWNER_BOT_URL', ''),
   isRender: Boolean(process.env.RENDER),
   mongoUri: env('MONGODB_URI'),
   mongoDb: env('MONGODB_DB', 'whatsapp_pairing_site'),
