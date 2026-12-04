@@ -8,7 +8,6 @@ sur son propre **GitHub Actions** avec sa propre clé NVIDIA. Ce dépôt ne cont
 
 - **Pool multi-visiteurs illimité** (`src/pool.js`) : chaque appairage a son socket WhatsApp éphémère et ses identifiants **isolés en RAM** (`MemoryKV`). Aucune limite d'appairages ni de sessions simultanées.
 - **Vie privée** : les creds ne sont jamais écrits sur disque ni en base. Le socket est fermé ~45 s après l'appairage (`SOCKET_GRACE_MS`), le SESSION_ID reste copiable 10 min (`SESSION_TTL_MS`) puis tout est effacé — ou immédiatement quand le visiteur clique « J'ai copié, effacer du serveur ». Le site ignore tous les messages WhatsApp.
-- **Captcha** : Cloudflare Turnstile (gratuit) vérifié côté serveur à chaque `/api/pair` et `/api/qr`.
 - **Garde-fou RAM** : au-delà de `MEMORY_GUARD_MB` (défaut 430 Mo ; le workflow GitHub Actions le règle à 6000 Mo car les runners ont ~7 Go), les nouveaux appairages reçoivent un 503 « réessaie dans une minute ». Ce n'est PAS une limite de sessions (0 = désactivé).
 - **Admin** (`/admin`, protégé par `ADMIN_PASSWORD`) : sessions en direct (numéros masqués), kill, blacklist IP/numéros, stats persistées (compteurs, 14 jours, évènements), logs récents.
 - **Stockage** (`MONGODB_URI` ou fichier local) : uniquement stats + blacklist. `MONGODB_DB=whatsapp_pairing_site` pour ne pas mélanger avec la base du bot.
@@ -18,8 +17,8 @@ sur son propre **GitHub Actions** avec sa propre clé NVIDIA. Ce dépôt ne cont
 | Route | Accès | Rôle |
 | --- | --- | --- |
 | `GET /` | public | page d'appairage + tuto + catalogue des commandes |
-| `POST /api/pair` | public + captcha | appairage par code → id, token, code |
-| `POST /api/qr` | public + captcha | appairage QR → id, token, qr |
+| `POST /api/pair` | public | appairage par code → id, token, code |
+| `POST /api/qr` | public | appairage QR → id, token, qr |
 | `GET /api/session/:id` | token visiteur | statut → code/QR → SESSION_ID |
 | `POST /api/session/:id/cancel` | token visiteur | efface la session du serveur |
 | `GET /admin` | page publique, login requis | interface admin |
@@ -38,7 +37,7 @@ Le site tourne dans un job GitHub Actions (`.github/workflows/site.yml`). Comme 
 ### Mise en route
 
 1. Le dépôt doit être **public** (minutes Actions illimitées ; en privé : 2 000 min/mois, insuffisant).
-2. **Settings → Secrets and variables → Actions → Secrets** : `ADMIN_PASSWORD`, `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `MONGODB_URI` (même cluster que le bot).
+2. **Settings → Secrets and variables → Actions → Secrets** : `ADMIN_PASSWORD`, `MONGODB_URI` (même cluster que le bot).
    Atlas : *Network Access* → autoriser `0.0.0.0/0` (les IP des runners changent).
 3. **Settings → Actions → General → Workflow permissions** : *Read and write permissions*.
 4. Onglet **Actions → « Site d'appairage (24h/24) » → Run workflow**. Le run affiche l'adresse du site dans son *Summary*.
@@ -48,7 +47,7 @@ Le site tourne dans un job GitHub Actions (`.github/workflows/site.yml`). Comme 
 
 | Option | Secrets / variables | URL | Remarque |
 | --- | --- | --- | --- |
-| **Quick tunnel** (défaut) | aucun | aléatoire `*.trycloudflare.com`, change à chaque relais ; adresse fixe via GitHub Pages | gratuit, sans compte. Turnstile : déclare le domaine `trycloudflare.com` dans ton widget (sinon `REQUIRE_CAPTCHA=false`). |
+| **Quick tunnel** (défaut) | aucun | aléatoire `*.trycloudflare.com`, change à chaque relais ; adresse fixe via GitHub Pages | gratuit, sans compte. |
 | **ngrok** | secret `NGROK_AUTHTOKEN` + variable `NGROK_DOMAIN` (domaine statique gratuit ngrok) | fixe | le plus simple pour une URL stable gratuite |
 | **Cloudflare nommé** | secret `CLOUDFLARE_TUNNEL_TOKEN` + variable `PUBLIC_URL` | fixe | nécessite un domaine géré par Cloudflare |
 
@@ -66,7 +65,7 @@ Le bot (sur GitHub Actions aussi) écrit un signal de vie dans MongoDB (base `OW
 
 ```
 npm install
-cp .env.example .env   # ADMIN_PASSWORD au minimum ; sans clés Turnstile, le captcha est sauté en local
+cp .env.example .env   # ADMIN_PASSWORD au minimum
 npm start              # http://localhost:3000
 npm test               # tests hors ligne (socket WhatsApp simulé)
 ```
@@ -79,8 +78,7 @@ src/
 ├── config.js       variables d'environnement
 ├── ownerBot.js     statut du bot (signal de vie MongoDB) pour /admin
 ├── pool.js         ⭐ pool d'appairages multi-visiteurs (RAM, illimité)
-├── server.js       API publique + admin (captcha, blacklist, anti-force-brute)
-├── turnstile.js    vérification captcha
+├── server.js       API publique + admin (blacklist, anti-force-brute)
 ├── stats.js        statistiques persistées
 ├── session.js      encode/decode SESSION_ID (format WAI~)
 ├── storage/        KV fichier/MongoDB + état d'auth Baileys

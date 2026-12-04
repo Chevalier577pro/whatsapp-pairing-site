@@ -4,14 +4,13 @@ import path from 'node:path'
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { normalizePhone, maskNumber } from './utils/phone.js'
-import { verifyTurnstile } from './turnstile.js'
 import { Stats } from './stats.js'
 import { createOwnerBotProbe } from './ownerBot.js'
 const PUBLIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'web', 'public')
 const ASSETS_DIR = path.join(PUBLIC_DIR, 'assets')
 const ASSET_TYPES = { '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json; charset=utf-8' }
 const MAX_BODY = 64 * 1024
-const CSP_SITE = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'"
+const CSP_SITE = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'"
 const CSP_ADMIN = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'"
 const digest = (v) => crypto.createHash('sha256').update(String(v ?? '')).digest()
 const safeEqual = (a, b) => crypto.timingSafeEqual(digest(a), digest(b))
@@ -45,7 +44,6 @@ async function sendAsset(res, rawName, head) {
 export function createSiteServer({ pool, kv, config, log }) {
   const stats = new Stats(kv)
   const ownerBot = createOwnerBotProbe({ mongoUri: config.mongoUri, dbName: config.ownerBotDb, log })
-  const captchaEnabled = Boolean(config.turnstileSiteKey && config.turnstileSecret)
   const logs = []
   const note = (level, msg) => { logs.push({ at: Date.now(), level, msg }); if (logs.length > 150) logs.shift() }
   pool.on('event', (ev) => { stats.record(ev); note(ev.type === 'failed' ? 'warn' : 'info', ev.type + ' · ' + (ev.phone || 'QR') + ' · ' + ev.ip) })
@@ -106,15 +104,7 @@ export function createSiteServer({ pool, kv, config, log }) {
     if (!config.memoryGuardMb) return
     if (process.memoryUsage().rss / 1024 / 1024 > config.memoryGuardMb) throw new HttpError(503, 'Serveur momentanément saturé. Réessaie dans une minute (les sessions se libèrent toutes seules).')
   }
-  async function checkCaptcha(token, ip) {
-    if (!captchaEnabled) {
-      if (config.captchaRequired) throw new HttpError(503, 'Captcha non configuré côté serveur (TURNSTILE_SITE_KEY / TURNSTILE_SECRET_KEY).')
-      return
-    }
-    const res = await verifyTurnstile({ secret: config.turnstileSecret, token, ip })
-    if (!res.success) { log.warn({ codes: res.codes }, 'captcha refusé'); throw new HttpError(400, 'Captcha invalide ou expiré : recoche la case et réessaie.') }
-  }
-  const publicConfig = { captchaEnabled, turnstileSiteKey: config.turnstileSiteKey || null, repoUrl: config.repoUrl, botName: config.botName, prefix: config.prefix, pairTtlMs: config.pairTtlMs, sessionTtlMs: config.sessionTtlMs }
+  const publicConfig = { repoUrl: config.repoUrl, botName: config.botName, prefix: config.prefix, pairTtlMs: config.pairTtlMs, sessionTtlMs: config.sessionTtlMs }
   let catalog = { prefix: config.prefix, categories: [], commands: [] }
   readFile(path.join(ASSETS_DIR, 'catalog.json'), 'utf8').then((t) => { catalog = JSON.parse(t) }).catch(() => log.warn('catalog.json manquant'))
   async function handle(req, res) {
@@ -137,18 +127,17 @@ export function createSiteServer({ pool, kv, config, log }) {
       case 'GET /api/commands': return send(res, 200, catalog)
       case 'POST /api/pair': {
         const ip = clientIp(req)
-        const { phone, captcha } = await readJson(req)
+        const { phone } = await readJson(req)
         if (!phone) throw new HttpError(400, 'Indique ton numéro WhatsApp.')
         const normalized = normalizePhone(phone)
-        checkBlacklist(ip, normalized); checkMemory(); await checkCaptcha(captcha, ip)
+        checkBlacklist(ip, normalized); checkMemory()
         const s = await pool.start({ phone: normalized, ip })
         note('info', 'code demandé · ' + maskNumber(normalized) + ' · ' + ip)
         return send(res, 200, { id: s.id, token: s.token, code: s.code, expiresAt: s.codeExpiresAt || s.expiresAt })
       }
       case 'POST /api/qr': {
         const ip = clientIp(req)
-        const { captcha } = await readJson(req)
-        checkBlacklist(ip, null); checkMemory(); await checkCaptcha(captcha, ip)
+        checkBlacklist(ip, null); checkMemory()
         const s = await pool.start({ phone: null, ip })
         note('info', 'QR demandé · ' + ip)
         return send(res, 200, { id: s.id, token: s.token, qr: s.qr, expiresAt: s.expiresAt })
@@ -157,11 +146,7 @@ export function createSiteServer({ pool, kv, config, log }) {
         if (!config.adminPassword) return send(res, 200, { ok: false, disabled: true })
         const ip = ipOf(req)
         checkLock(ip)
-        const { password, captcha } = await readJson(req)
-        if (captchaEnabled) {
-          const v = await verifyTurnstile({ secret: config.turnstileSecret, token: captcha, ip })
-          if (!v.success) { recordFail(ip, 'captcha'); throw new HttpError(400, 'Captcha invalide : recoche la case et réessaie.') }
-        }
+        const { password } = await readJson(req)
         if (!password || !safeEqual(password, config.adminPassword)) {
           await new Promise((r) => setTimeout(r, 700))
           recordFail(ip, 'mot de passe')
@@ -189,7 +174,7 @@ export function createSiteServer({ pool, kv, config, log }) {
         requireAdmin(req)
         return send(res, 200, {
           uptime: Math.round(process.uptime()), rssMb: Math.round(process.memoryUsage().rss / 1024 / 1024),
-          memoryGuardMb: config.memoryGuardMb, captchaEnabled, storage: kv.kind,
+          memoryGuardMb: config.memoryGuardMb, storage: kv.kind,
           active: pool.adminList(), totals: stats.totals(), days: stats.days(14), events: stats.events(100),
           blacklist: blacklist(), logs: logs.slice(-120).reverse(),
           ownerBotUrl: config.ownerBotUrl || null,

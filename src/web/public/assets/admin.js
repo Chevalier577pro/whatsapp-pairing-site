@@ -1,9 +1,9 @@
-/* Page admin : login (captcha + anti force brute), overview, statut du bot, kill, blacklist. */
+/* Page admin : login (anti force brute), overview, statut du bot, kill, blacklist. */
 ;(() => {
   'use strict'
   const $ = (id) => document.getElementById(id)
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
-  let pwd = null, timer = null, cfg = null, captchaToken = '', captchaWidget
+  let pwd = null, timer = null
   try { pwd = sessionStorage.getItem('admPwd') || null } catch {}
   try { const t = localStorage.getItem('theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') } catch {}
 
@@ -24,16 +24,6 @@
   const hhmm = (ts) => new Date(ts).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' })
   const ST = { connecting: 'connexion…', waiting_pair: 'code affiché', waiting_qr: 'QR affiché', connected: 'SESSION_ID prêt', failed: 'échec' }
 
-  window.onAdmTurnstile = () => {
-    if (!cfg || !cfg.turnstileSiteKey) return
-    captchaWidget = turnstile.render($('admCaptcha'), { sitekey: cfg.turnstileSiteKey, theme: 'auto', callback: (t) => { captchaToken = t }, 'expired-callback': () => { captchaToken = '' }, 'error-callback': () => { captchaToken = '' } })
-  }
-  async function loadCaptcha() {
-    try { cfg = await (await fetch('/api/config')).json() } catch { cfg = {} }
-    if (!cfg.captchaEnabled) { const b = document.querySelector('.captcha-box'); if (b) b.remove(); return }
-    const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onAdmTurnstile'; s.async = true; s.defer = true; document.head.appendChild(s)
-  }
-  function resetCaptcha() { captchaToken = ''; if (captchaWidget !== undefined && window.turnstile) { try { turnstile.reset(captchaWidget) } catch {} } }
 
   function showDash() { $('loginPane').style.display = 'none'; $('dashPane').classList.remove('hidden'); $('dashPane').style.display = 'grid'; $('refreshBtn').classList.remove('hidden'); $('logoutAdm').classList.remove('hidden') }
   function showLogin() { clearInterval(timer); timer = null; $('dashPane').style.display = 'none'; $('loginPane').style.display = ''; $('refreshBtn').classList.add('hidden'); $('logoutAdm').classList.add('hidden') }
@@ -69,7 +59,7 @@
     $('totalsLine').textContent = 'Total : ' + started + ' tentatives · ' + connected + ' réussites · ' + (o.totals.failed || 0) + ' échecs · ' + (o.totals.expired || 0) + ' expirés · ' + (o.totals.canceled || 0) + ' effacés · ' + (o.totals.killed || 0) + ' tués'
     $('evBody').innerHTML = o.events.map((e) => '<tr><td class="mono">' + hhmm(e.at) + '</td><td>' + esc(e.type) + '</td><td class="mono">' + esc(e.phone || 'QR') + '</td><td class="mono">' + esc(e.ip || '–') + '</td></tr>').join('') || '<tr><td colspan="4" class="muted">Rien pour l’instant.</td></tr>'
     $('logsPre').textContent = o.logs.map((l) => hhmm(l.at) + ' [' + l.level + '] ' + l.msg).join('\n') || 'Aucun log.'
-    $('cfgLine').textContent = 'Stockage : ' + o.storage + ' · captcha : ' + (o.captchaEnabled ? '✅ actif' : '⛔ désactivé') + ' · fenêtre code/QR : ' + Math.round(o.ttls.pairTtlMs / 60000) + ' min · SESSION_ID copiable : ' + Math.round(o.ttls.sessionTtlMs / 60000) + ' min'
+    $('cfgLine').textContent = 'Stockage : ' + o.storage + ' · fenêtre code/QR : ' + Math.round(o.ttls.pairTtlMs / 60000) + ' min · SESSION_ID copiable : ' + Math.round(o.ttls.sessionTtlMs / 60000) + ' min'
     const bl = o.blacklist
     $('blList').innerHTML = bl.ips.map((v) => '<span class="blchip">🌐 ' + esc(v) + '<button data-bl="ip" data-v="' + esc(v) + '" title="Débloquer">✕</button></span>').join('') + bl.phones.map((v) => '<span class="blchip">📱 +' + esc(v) + '<button data-bl="phone" data-v="' + esc(v) + '" title="Débloquer">✕</button></span>').join('') || '<p class="muted">Blacklist vide.</p>'
   }
@@ -82,14 +72,13 @@
     }
   }
   async function login(p) {
-    if (cfg && cfg.captchaEnabled && !captchaToken) { msg('Valide d’abord le captcha ☝️', 'err'); return }
     pwd = p
     try {
-      const r = await api('/api/admin/login', { method: 'POST', body: { password: p, captcha: captchaToken } })
+      const r = await api('/api/admin/login', { method: 'POST', body: { password: p } })
       if (r.disabled) { pwd = null; msg('ADMIN_PASSWORD non défini sur le serveur : admin désactivé.', 'err'); return }
       try { sessionStorage.setItem('admPwd', p) } catch {}
       msg(''); showDash(); await refresh(); clearInterval(timer); timer = setInterval(refresh, 5000)
-    } catch (err) { pwd = null; msg(err.message, 'err'); resetCaptcha() }
+    } catch (err) { pwd = null; msg(err.message, 'err') }
   }
   $('admLogin').addEventListener('click', () => { if ($('admPwd').value) login($('admPwd').value) })
   $('admPwd').addEventListener('keydown', (e) => { if (e.key === 'Enter' && $('admPwd').value) login($('admPwd').value) })
@@ -100,5 +89,5 @@
   $('blAdd').addEventListener('click', async () => { const value = $('blValue').value.trim(); if (!value) return; try { await api('/api/admin/blacklist', { method: 'POST', body: { action: 'add', type: $('blType').value, value } }); $('blValue').value = ''; toast('Bloqué.'); refresh() } catch (err) { toast(err.message, false) } })
   $('blList').addEventListener('click', async (e) => { const b = e.target.closest('[data-bl]'); if (!b) return; try { await api('/api/admin/blacklist', { method: 'POST', body: { action: 'remove', type: b.dataset.bl, value: b.dataset.v } }); toast('Débloqué.'); refresh() } catch (err) { toast(err.message, false) } })
 
-  loadCaptcha().then(() => { if (pwd) login(pwd) })
+  if (pwd) login(pwd)
 })()

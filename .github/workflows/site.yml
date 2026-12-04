@@ -50,8 +50,6 @@ jobs:
           RUN_MINUTES: ${{ vars.RUN_MINUTES }}
           # ── Secrets (Settings → Secrets and variables → Actions → Secrets) ──
           ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
-          TURNSTILE_SITE_KEY: ${{ secrets.TURNSTILE_SITE_KEY }}
-          TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
           MONGODB_URI: ${{ secrets.MONGODB_URI }}
           CLOUDFLARE_TUNNEL_TOKEN: ${{ secrets.CLOUDFLARE_TUNNEL_TOKEN }}
           NGROK_AUTHTOKEN: ${{ secrets.NGROK_AUTHTOKEN }}
@@ -61,7 +59,6 @@ jobs:
           OWNER_BOT_DB: ${{ vars.OWNER_BOT_DB || secrets.OWNER_BOT_DB }}
           PUBLIC_URL: ${{ vars.PUBLIC_URL || secrets.PUBLIC_URL }}
           NGROK_DOMAIN: ${{ vars.NGROK_DOMAIN || secrets.NGROK_DOMAIN }}
-          REQUIRE_CAPTCHA: ${{ vars.REQUIRE_CAPTCHA || secrets.REQUIRE_CAPTCHA }}
           PUBLIC_REPO_URL: ${{ vars.PUBLIC_REPO_URL || secrets.PUBLIC_REPO_URL }}
           BOT_NAME: ${{ vars.BOT_NAME || secrets.BOT_NAME }}
           PREFIX: ${{ vars.PREFIX || secrets.PREFIX }}

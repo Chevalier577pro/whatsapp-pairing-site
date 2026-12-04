@@ -5,7 +5,6 @@ import { PairingPool, MemoryKV } from '../src/pool.js'
 import { createSiteServer } from '../src/server.js'
 import { encodeSession, decodeSession, hasValidSession } from '../src/session.js'
 import { Stats } from '../src/stats.js'
-import { verifyTurnstile } from '../src/turnstile.js'
 import { initAuthCreds } from '../src/whatsapp/baileys.js'
 
 let passed = 0, failed = 0
@@ -14,7 +13,7 @@ async function test(name, fn) {
   catch (err) { failed++; console.error('FAIL ' + name + ' :: ' + (err?.message || err)) }
 }
 const silentLog = { info() {}, warn() {}, error() {}, debug() {} }
-const cfg = { pairTtlMs: 240000, sessionTtlMs: 600000, socketGraceMs: 60000, memoryGuardMb: 0, adminPassword: 'admin-test', turnstileSiteKey: '', turnstileSecret: '', captchaRequired: false, repoUrl: 'https://github.com/Chevalier577pro/WhatsApp-ai-bot', botName: 'Nova', prefix: '.' }
+const cfg = { pairTtlMs: 240000, sessionTtlMs: 600000, socketGraceMs: 60000, memoryGuardMb: 0, adminPassword: 'admin-test', repoUrl: 'https://github.com/Chevalier577pro/WhatsApp-ai-bot', botName: 'Nova', prefix: '.' }
 const sockets = []
 function fakeSocket(opts) {
   const ev = new EventEmitter()
@@ -67,14 +66,6 @@ await test('Stats', () => {
   assert.equal(st.days().length, 1)
   assert.equal(st.events()[0].type, 'connected')
 })
-await test('Turnstile (fetch simule)', async () => {
-  const ok = await verifyTurnstile({ secret: 's', token: 't', ip: '1.2.3.4', fetchImpl: async () => ({ json: async () => ({ success: true }) }) })
-  assert.equal(ok.success, true)
-  const ko = await verifyTurnstile({ secret: 's', token: 't', fetchImpl: async () => ({ json: async () => ({ success: false, 'error-codes': ['invalid-input-response'] }) }) })
-  assert.equal(ko.success, false)
-  assert.equal((await verifyTurnstile({ secret: 's', token: '' })).success, false)
-  assert.equal((await verifyTurnstile({ secret: '', token: '' })).success, true)
-})
 await test('Pool : code -> SESSION_ID -> effacement', async () => {
   const pool = newPool()
   const events = []
@@ -126,9 +117,7 @@ await test('HTTP : visiteur + admin + blacklist', async () => {
     const home = await fetch(base + '/')
     assert.equal(home.status, 200)
     assert.ok((await home.text()).includes('SESSION_ID'))
-    assert.ok(home.headers.get('content-security-policy').includes('challenges.cloudflare.com'))
     assert.equal((await fetch(base + '/admin')).status, 200)
-    assert.equal((await j('/api/config')).data.captchaEnabled, false)
     assert.ok((await j('/api/commands')).data.commands.length >= 30)
     const pair = await j('/api/pair', { method: 'POST', body: { phone: '33612345678' } })
     assert.equal(pair.status, 200)

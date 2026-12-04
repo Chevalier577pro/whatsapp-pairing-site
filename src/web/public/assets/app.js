@@ -5,7 +5,7 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
   const norm = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const state = { cfg: null, catalog: null, cmdCat: 'all', cmdQuery: '', pair: null, poll: null, tickIv: null, codeExpires: 0, doneExpires: 0, wiped: false, captcha: { code: '', qr: '' }, widgets: {} }
+  const state = { cfg: null, catalog: null, cmdCat: 'all', cmdQuery: '', pair: null, poll: null, tickIv: null, codeExpires: 0, doneExpires: 0, wiped: false }
 
   function toast(text, ok = true) {
     const el = document.createElement('div')
@@ -124,33 +124,6 @@
     if (ind) ind.style.transform = b.dataset.tab === 'qr' ? 'translateX(100%)' : 'translateX(0)'
   })
 
-  window.onTurnstileLoad = () => {
-    if (!state.cfg?.turnstileSiteKey) return
-    for (const k of ['code', 'qr']) {
-      const el = $('captcha' + (k === 'code' ? 'Code' : 'Qr'))
-      if (!el || state.widgets[k] !== undefined) continue
-      state.widgets[k] = turnstile.render(el, {
-        sitekey: state.cfg.turnstileSiteKey,
-        theme: 'auto',
-        callback: (t) => { state.captcha[k] = t },
-        'expired-callback': () => { state.captcha[k] = '' },
-        'error-callback': () => { state.captcha[k] = '' },
-      })
-    }
-  }
-  function resetCaptcha() {
-    for (const k of ['code', 'qr']) {
-      state.captcha[k] = ''
-      if (state.widgets[k] !== undefined && window.turnstile) { try { turnstile.reset(state.widgets[k]) } catch {} }
-    }
-  }
-  function loadTurnstile() {
-    if (!state.cfg?.captchaEnabled) { document.querySelectorAll('.captcha-box').forEach((el) => el.remove()); return }
-    const s = document.createElement('script')
-    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad'
-    s.async = true; s.defer = true
-    document.head.appendChild(s)
-  }
 
   function pane(name) {
     for (const p of ['startPane', 'waitPane', 'donePane', 'failPane', 'panelLoading']) $(p).classList.toggle('hidden', p !== name)
@@ -223,18 +196,16 @@
     $('failMsg').textContent = text
     pane('failPane')
     state.pair = null; savePair()
-    resetCaptcha()
   }
   async function beginPair(mode) {
     const btn = mode === 'code' ? $('pairBtn') : $('qrBtn')
     const msgId = mode === 'code' ? 'pairMsg' : 'qrMsg'
-    if (state.cfg?.captchaEnabled && !state.captcha[mode]) { msg(msgId, 'Valide d’abord le captcha anti-robot ☝️', 'err'); return }
     const phone = mode === 'code' ? fullNumber() : null
     if (mode === 'code' && (!phone || phone.length < 8)) { msg(msgId, 'Numéro invalide : choisis ton pays et tape ton numéro.', 'err'); return }
     btn.disabled = true; btn.classList.add('loading')
     msg(msgId, 'Connexion à WhatsApp… (jusqu’à 45 s)', '')
     try {
-      const r = await api(mode === 'code' ? '/api/pair' : '/api/qr', { method: 'POST', body: { phone, captcha: state.captcha[mode] } })
+      const r = await api(mode === 'code' ? '/api/pair' : '/api/qr', { method: 'POST', body: { phone } })
       state.pair = { id: r.id, token: r.token, mode }; savePair()
       msg(msgId, '')
       $('waitTitle').textContent = mode === 'code' ? 'Saisis le code dans WhatsApp' : 'Scanne le QR avec WhatsApp'
@@ -247,7 +218,6 @@
       setSteps(2); pane('waitPane'); startTick(); startPoll()
     } catch (err) {
       msg(msgId, err.message, 'err')
-      resetCaptcha()
     } finally { btn.disabled = false; btn.classList.remove('loading') }
   }
   $('pairBtn').addEventListener('click', () => beginPair('code'))
@@ -258,12 +228,11 @@
     stopPoll(); stopTick()
     if (state.pair) { try { await api('/api/session/' + state.pair.id + '/cancel', { method: 'POST', token: state.pair.token }) } catch {} }
     state.pair = null; savePair()
-    resetCaptcha()
     setSteps(1); pane('startPane')
     if (!silent) toast('Appairage annulé.')
   }
   $('cancelWait').addEventListener('click', () => cancelPair())
-  $('retryBtn').addEventListener('click', () => { setSteps(1); pane('startPane'); resetCaptcha() })
+  $('retryBtn').addEventListener('click', () => { setSteps(1); pane('startPane') })
   $('revealSession').addEventListener('click', () => $('secretWrap').classList.remove('veiled'))
   $('hideSession').addEventListener('click', () => $('secretWrap').classList.add('veiled'))
   $('copySession').addEventListener('click', () => {
@@ -358,7 +327,6 @@
     if (state.cfg.repoUrl) { $('repoLink').href = state.cfg.repoUrl; $('repoLink2').href = state.cfg.repoUrl }
     $('gitCmds').textContent = 'git clone ' + (state.cfg.repoUrl || 'https://github.com/Chevalier577pro/WhatsApp-ai-bot') + '.git\ncd WhatsApp-ai-bot'
     updateEnv()
-    loadTurnstile()
     refreshStatus(); setInterval(refreshStatus, 30000)
     try {
       state.catalog = await api('/api/commands')

@@ -12,7 +12,6 @@
 <style>
   .seg{grid-template-columns:repeat(2,1fr)}
   .seg-ind{width:calc((100% - 10px)/2)}
-  .captcha-box{margin:14px 0;display:grid;gap:8px;justify-items:start;min-height:10px}
 </style>
 <script>
   document.documentElement.classList.add('js')
@@ -99,7 +98,7 @@
       <div class="connect-grid">
         <aside class="stepper" data-reveal>
           <ol id="steps">
-            <li data-step="1"><span class="step-n">1</span><div><b>Numéro + captcha</b><small>Code à 8 caractères ou QR code, puis captcha anti-robot.</small></div></li>
+            <li data-step="1"><span class="step-n">1</span><div><b>Numéro</b><small>Code à 8 caractères ou QR code.</small></div></li>
             <li data-step="2"><span class="step-n">2</span><div><b>Valide dans WhatsApp</b><small>Réglages → Appareils connectés → Connecter un appareil.</small></div></li>
             <li data-step="3"><span class="step-n">3</span><div><b>Copie ton SESSION_ID</b><small>Ajoute-le dans les secrets GitHub (SESSION_ID) : le bot se reconnecte tout seul.</small></div></li>
           </ol>
@@ -118,14 +117,12 @@
               <label for="phone">Ton numéro WhatsApp</label>
               <div class="phone-field"><select id="country" aria-label="Indicatif du pays"></select><input id="phone" inputmode="tel" placeholder="6 12 34 56 78" autocomplete="tel"></div>
               <p class="field-hint" id="phonePreview">Choisis ton pays puis tape ton numéro (le 0 du début est retiré tout seul).</p>
-              <div class="captcha-box"><div id="captchaCode"></div><p class="field-hint">Captcha anti-robot (Cloudflare Turnstile) : aucun compte nécessaire.</p></div>
               <button id="pairBtn" class="btn btn-primary btn-block" type="button">Obtenir mon code</button>
               <div id="pairMsg" class="msg" role="status"></div>
             </div>
             <div id="tab-qr" class="pane hidden" role="tabpanel">
               <h3>Appairage avec un QR code</h3>
               <p class="muted">Pratique sur ordinateur : WhatsApp → Appareils connectés → Connecter un appareil, puis scanne le QR.</p>
-              <div class="captcha-box"><div id="captchaQr"></div></div>
               <button id="qrBtn" class="btn btn-primary btn-block" type="button">Afficher le QR code</button>
               <div id="qrMsg" class="msg" role="status"></div>
             </div>
@@ -314,7 +311,7 @@
             <ol class="mini-steps">
               <li>Remonte à la section <a href="#connect">Appairage</a> de ce site.</li>
               <li>Choisis ton pays, tape ton numéro <b>sans le 0 du début</b> (ex. <code>6 12 34 56 78</code>).</li>
-              <li>Coche le captcha anti-robot, puis clique <b>« Obtenir mon code »</b>.</li>
+              <li>Clique <b>« Obtenir mon code »</b>.</li>
               <li>Sur ton téléphone : <b>WhatsApp → Réglages → Appareils connectés → Connecter un appareil → Connecter avec un numéro de téléphone</b>.</li>
               <li>Tape le code à 8 caractères affiché ici. La page passe à la suite toute seule.</li>
               <li>Clique <b>« 📋 Copier le SESSION_ID »</b> et garde-le précieusement (il commence par <code>WAI~</code>).</li>
@@ -425,7 +422,6 @@
       <div class="section-head" data-reveal><p class="kicker">FAQ & dépannage</p><h2>Une question ? <span class="grad">La réponse est ici.</span></h2></div>
       <div class="faq" id="faqList">
         <details data-reveal><summary>« Code incorrect » dans WhatsApp</summary><p>Le code expire vite (environ 3 minutes) : redemande un code et saisis-le tout de suite. Vérifie le numéro : indicatif du pays, sans le 0 du début.</p></details>
-        <details data-reveal><summary>Pourquoi un captcha ?</summary><p>Pour bloquer les robots qui pourraient saturer le service ou marteler WhatsApp. C'est Cloudflare Turnstile (gratuit, sans compte). Les appairages restent <b>illimités</b> pour les humains.</p></details>
         <details data-reveal><summary>Est-ce que ce site garde ma session ou lit mes messages ?</summary><p>Non. Ta session vit <b>en mémoire</b> le temps de te montrer le SESSION_ID, puis elle est effacée (10 minutes max, ou dès que tu cliques « J'ai copié »). Aucun identifiant n'est écrit sur disque ou en base, et le site ignore tous les messages. Seules des stats anonymisées (numéros masqués) sont gardées pour l'admin.</p></details>
         <details data-reveal><summary>Qui héberge mon bot ? Qui paie l'IA ?</summary><p>Toi ! Le bot est open source : tu le fais tourner sur ton propre GitHub Actions (gratuit) avec ta propre clé NVIDIA. Ce site ne fait que générer le SESSION_ID.</p></details>
         <details data-reveal><summary>Mon bot affiche « Déconnecté » ou « Ouvert ailleurs »</summary><p>« Déconnecté » : l'appareil a été retiré dans WhatsApp → refais l'appairage ici et remplace <code>SESSION_ID</code>. « Ouvert ailleurs » : le même SESSION_ID tourne à deux endroits → n'en garde qu'un seul.</p></details>

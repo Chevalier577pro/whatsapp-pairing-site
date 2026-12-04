@@ -9,7 +9,6 @@ async function main() {
   const kv = await KVStore.create({ mongoUri: config.mongoUri, mongoDb: config.mongoDb, dataDir: config.dataDir, log: logger })
   logger.info(`💾 Stockage : ${kv.kind === 'mongodb' ? 'MongoDB' : 'fichier local'} (stats + blacklist — jamais de session)`)
   if (!config.adminPassword) logger.warn('ADMIN_PASSWORD non défini : /admin désactivé.')
-  if (!config.turnstileSiteKey || !config.turnstileSecret) logger.warn('Turnstile non configuré (obligatoire quand le site est public : TURNSTILE_SITE_KEY / TURNSTILE_SECRET_KEY).')
   const pool = new PairingPool({ log: logger, config })
   const server = createSiteServer({ pool, kv, config, log: logger })
   server.listen(config.port, '0.0.0.0', () => logger.info(`🌐 Site en ligne sur le port ${config.port}`))
