@@ -42,10 +42,10 @@
     try {
       const b = await api('/api/admin/bot')
       const dot = $('botDot')
-      if (!b.configured) { dot.className = 'botdot'; $('botState').textContent = 'Non configuré'; $('botDetail').textContent = 'Ajoute OWNER_BOT_URL (l’URL Render de ton bot) dans les variables du site pour le voir ici.'; return }
+      if (!b.configured) { dot.className = 'botdot'; $('botState').textContent = 'Aucun signal du bot'; $('botDetail').textContent = b.mongo ? 'Le bot n’a encore rien écrit dans MongoDB : vérifie qu’il tourne sur GitHub Actions avec le même MONGODB_URI (ou renseigne OWNER_BOT_DB).' : 'Ajoute MONGODB_URI (même cluster que le bot) pour voir son statut ici.'; return }
       if (b.connected) { dot.className = 'botdot on'; $('botState').textContent = 'Connecté ✅'; $('botDetail').textContent = 'En ligne depuis ' + ago(Date.now() - (b.uptime || 0) * 1000) }
-      else if (b.reachable) { dot.className = 'botdot off'; $('botState').textContent = 'En ligne mais WhatsApp non connecté'; $('botDetail').textContent = 'Statut : ' + (b.status || 'inconnu') + ' · vérifie SESSION_ID sur le service du bot.' }
-      else { dot.className = 'botdot off'; $('botState').textContent = 'Injoignable'; $('botDetail').textContent = 'Le service du bot dort ou OWNER_BOT_URL est incorrect.' }
+      else if (b.reachable) { dot.className = 'botdot off'; $('botState').textContent = 'En ligne mais WhatsApp non connecté'; $('botDetail').textContent = 'Statut : ' + (b.status || 'inconnu') + ' · vérifie le secret SESSION_ID du dépôt du bot.' }
+      else { dot.className = 'botdot off'; $('botState').textContent = 'Injoignable'; $('botDetail').textContent = b.source === 'mongodb' ? 'Aucun signal depuis ' + ago(b.lastSeen || Date.now()) + ' : le bot est arrêté ou en plein relais (≤ 1 min). Vérifie l’onglet Actions de son dépôt.' : 'Le bot est arrêté ou OWNER_BOT_URL est incorrect.' }
     } catch { $('botState').textContent = 'Erreur'; $('botDetail').textContent = '' }
   }
 

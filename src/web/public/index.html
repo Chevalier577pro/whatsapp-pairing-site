@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#060b10">
-<meta name="description" content="Génère ton SESSION_ID WhatsApp en une minute (code ou QR, gratuit et illimité) puis déploie ton propre bot IA open source sur Render.">
+<meta name="description" content="Génère ton SESSION_ID WhatsApp en une minute (code ou QR, gratuit et illimité) puis déploie ton propre bot IA open source sur GitHub Actions (gratuit).">
 <title>Appairage WhatsApp · Bot IA</title>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css?v=1">
@@ -47,7 +47,7 @@
       <div class="hero-copy">
         <span class="eyebrow"><span class="spark" aria-hidden="true"></span>Gratuit · illimité · sans inscription</span>
         <h1 class="hero-title">Ton SESSION_ID WhatsApp,<br><span class="grad">en une minute.</span></h1>
-        <p class="hero-sub">Ce site connecte ton compte comme <b>WhatsApp Web</b> (code ou QR) et te donne ton <b>SESSION_ID</b>. Copie-le, déploie <b>ton propre bot IA</b> open source sur Render avec ta clé NVIDIA, et <b class="js-botname">Nova</b> répond à tes contacts depuis <b>ton numéro</b>.</p>
+        <p class="hero-sub">Ce site connecte ton compte comme <b>WhatsApp Web</b> (code ou QR) et te donne ton <b>SESSION_ID</b>. Copie-le, déploie <b>ton propre bot IA</b> open source sur GitHub Actions avec ta clé NVIDIA, et <b class="js-botname">Nova</b> répond à tes contacts depuis <b>ton numéro</b>.</p>
         <div class="hero-cta">
           <a class="btn btn-primary btn-lg" href="#connect">Créer mon SESSION_ID <span aria-hidden="true">→</span></a>
           <a class="btn btn-ghost btn-lg" href="#guide">Déployer mon bot</a>
@@ -101,7 +101,7 @@
           <ol id="steps">
             <li data-step="1"><span class="step-n">1</span><div><b>Numéro + captcha</b><small>Code à 8 caractères ou QR code, puis captcha anti-robot.</small></div></li>
             <li data-step="2"><span class="step-n">2</span><div><b>Valide dans WhatsApp</b><small>Réglages → Appareils connectés → Connecter un appareil.</small></div></li>
-            <li data-step="3"><span class="step-n">3</span><div><b>Copie ton SESSION_ID</b><small>Colle-le dans SESSION_ID sur Render : le bot se reconnecte tout seul.</small></div></li>
+            <li data-step="3"><span class="step-n">3</span><div><b>Copie ton SESSION_ID</b><small>Ajoute-le dans les secrets GitHub (SESSION_ID) : le bot se reconnecte tout seul.</small></div></li>
           </ol>
           <div class="callout"><b>🔐 Garde ton SESSION_ID secret</b><p>Il donne accès à ton WhatsApp. Ne le partage jamais et ne le mets jamais dans le code sur GitHub.</p></div>
           <div class="callout"><b>🧹 Rien n'est stocké ici</b><p>Ta session vit en mémoire le temps de la copie, puis elle est <b>effacée automatiquement</b> (10 min max). Ce site ne lit aucun message.</p></div>
@@ -157,8 +157,8 @@
             <div class="row"><button id="copySession" class="btn btn-primary" type="button">📋 Copier le SESSION_ID</button><button id="hideSession" class="btn btn-ghost" type="button">🙈 Masquer</button></div>
             <ol class="mini-steps">
               <li>Déploie le bot (tutoriel ci-dessous) si ce n'est pas déjà fait.</li>
-              <li>Sur Render, ouvre <b>ton</b> service → <b>Environment</b>.</li>
-              <li>Colle la valeur dans <code>SESSION_ID</code> puis <b>Save changes</b>. ✅</li>
+              <li>Sur GitHub, ouvre <b>ton</b> dépôt → <b>Settings → Secrets and variables → Actions</b>.</li>
+              <li>Crée le secret <code>SESSION_ID</code>, colle la valeur puis <b>Add secret</b>. ✅</li>
             </ol>
             <div class="row"><a class="btn btn-primary" href="#guide">📚 Tuto : déployer mon bot →</a><button id="wipeBtn" class="btn btn-ghost" type="button">✅ J'ai copié, effacer du serveur</button></div>
             <p class="hint" id="doneCountdown"></p>
@@ -280,7 +280,7 @@
 
       <div class="callout" data-reveal style="margin-bottom:22px">
         <b>🧭 Ce que tu vas faire (vue d'ensemble)</b>
-        <p>Tu vas créer 3 comptes gratuits (GitHub, NVIDIA, Render), obtenir une « clé » IA, connecter ton WhatsApp ici pour récupérer ton <b>SESSION_ID</b>, puis mettre le bot en ligne sur Render. À la fin, ton bot répond tout seul depuis ton numéro.</p>
+        <p>Tu vas créer 2 comptes gratuits (GitHub, NVIDIA), obtenir une « clé » IA, connecter ton WhatsApp ici pour récupérer ton <b>SESSION_ID</b>, puis mettre le bot en ligne avec <b>GitHub Actions</b>. À la fin, ton bot répond tout seul depuis ton numéro.</p>
       </div>
 
       <div class="guide">
@@ -293,7 +293,7 @@
               <li>Entre ton email, crée un mot de passe, choisis un pseudo (ex. <code>tonpseudo</code>).</li>
               <li>Valide l'email reçu (code à 6 chiffres). C'est tout.</li>
             </ol>
-            <div class="callout"><b>💡 C'est quoi GitHub ?</b><p>Une « bibliothèque de code » en ligne. Render (étape 5) ira lire le code du bot chez GitHub pour le faire tourner.</p></div>
+            <div class="callout"><b>💡 C'est quoi GitHub ?</b><p>Une « bibliothèque de code » en ligne. GitHub Actions (étape 5) fait tourner le bot directement depuis ton dépôt, sans autre hébergeur.</p></div>
           </div></li>
 
           <li data-reveal><span class="tl-dot">2</span><div class="tl-card glass">
@@ -329,25 +329,23 @@
             <ol class="mini-steps">
               <li>Ouvre le dépôt du bot : <a id="repoLink" href="https://github.com/Chevalier577pro/WhatsApp-ai-bot" target="_blank" rel="noopener noreferrer">github.com/Chevalier577pro/WhatsApp-ai-bot</a>.</li>
               <li>En haut à droite, clique <b>« Use this template »</b> → <b>« Create a new repository »</b>. (Si tu ne vois pas ce bouton, clique <b>« Fork »</b>.)</li>
-              <li>Donne un nom (ex. <code>mon-bot-whatsapp</code>), laisse le reste par défaut, clique <b>« Create repository »</b>.</li>
+              <li>Donne un nom (ex. <code>mon-bot-whatsapp</code>) et choisis <b>« Public »</b> (obligatoire : GitHub Actions est illimité et gratuit pour les dépôts publics). Clique <b>« Create repository »</b>.</li>
               <li>Tu as maintenant ta propre copie du code. Note l'adresse de ton dépôt (ex. <code>github.com/tonpseudo/mon-bot-whatsapp</code>).</li>
             </ol>
-            <div class="callout"><b>💡 « Use this template », c'est quoi ?</b><p>Ça crée une copie indépendante du bot dans ton compte. Tu ne modifies pas l'original, et tu peux garder ta copie privée si tu veux.</p></div>
+            <div class="callout"><b>💡 « Use this template », c'est quoi ?</b><p>Ça crée une copie indépendante du bot dans ton compte. Tu ne modifies pas l'original. Garde-la <b>publique</b> : tes clés et ton SESSION_ID restent secrets, ils ne sont jamais dans le code.</p></div>
             <div class="codeblock"><pre id="gitCmds"></pre><button class="copy-btn" type="button" data-copy-from="gitCmds">Copier</button></div>
             <p class="field-hint">☝️ Optionnel : ces lignes de commande font la même chose si tu sais utiliser un terminal. Sinon, ignore-les.</p>
           </div></li>
 
           <li data-reveal><span class="tl-dot">5</span><div class="tl-card glass">
-            <h3>Mettre le bot en ligne sur Render</h3>
-            <p class="muted">Render est l'hébergeur gratuit qui fait tourner ton bot 24 h/24.</p>
+            <h3>Mettre le bot en ligne sur GitHub Actions</h3>
+            <p class="muted">GitHub Actions est le « robot » de GitHub : il lance ton bot 24 h/24 depuis ton dépôt, gratuitement (dépôt public). Aucun autre compte n'est nécessaire.</p>
             <ol class="mini-steps">
-              <li>Ouvre <a href="https://render.com" target="_blank" rel="noopener noreferrer">render.com</a> → <b>« Get Started »</b> → connecte-toi <b>avec GitHub</b> (bouton « GitHub »). Autorise Render.</li>
-              <li>Dans le tableau de bord Render : <b>« New »</b> → <b>« Blueprint »</b>.</li>
-              <li>Render te propose tes dépôts GitHub : choisis <b>celui que tu as créé à l'étape 4</b> (ex. <code>mon-bot-whatsapp</code>) et clique <b>« Connect »</b>.</li>
-              <li>Render lit le fichier <code>render.yaml</code> et te demande des <b>variables</b> (des réglages). Remplis-les une par une :</li>
+              <li>Dans <b>ton</b> dépôt (étape 4) : <b>Settings → Secrets and variables → Actions → « New repository secret »</b>.</li>
+              <li>Crée un secret par ligne du tableau ci-dessous (le <b>Name</b> exact, puis la valeur) :</li>
             </ol>
             <div style="overflow:auto;margin:10px 0"><table>
-              <thead><tr><th>Variable</th><th>Quoi mettre</th></tr></thead>
+              <thead><tr><th>Secret (Name)</th><th>Quoi mettre</th></tr></thead>
               <tbody>
                 <tr><td class="mono">NVIDIA_API_KEY</td><td>la clé <code>nvapi-…</code> de l'étape 2</td></tr>
                 <tr><td class="mono">SESSION_ID</td><td>le <code>WAI~…</code> de l'étape 3</td></tr>
@@ -356,12 +354,13 @@
               </tbody>
             </table></div>
             <ol class="mini-steps">
-              <li>Clique <b>« Apply »</b> (ou « Create »). Render construit et démarre le bot : attends <b>2 à 4 minutes</b>.</li>
-              <li>Quand le statut passe au vert (« Live »), c'est en ligne ! 🎉</li>
+              <li>Ouvre l'onglet <b>Actions</b> de ton dépôt. Si GitHub demande de les activer, clique <b>« I understand my workflows, go ahead and enable them »</b>.</li>
+              <li>À gauche, choisis <b>« Bot WhatsApp (24h/24) »</b> → bouton <b>« Run workflow »</b> → <b>« Run workflow »</b> (vert).</li>
+              <li>Attends <b>1 à 2 minutes</b> : un run « Héberger le bot » apparaît avec un rond jaune puis vert/orange. Ouvre-le pour voir les logs : <i>« Connecté à WhatsApp »</i> = c'est en ligne ! 🎉</li>
             </ol>
-            <div class="callout"><b>💡 C'est quoi une « variable d'environnement » ?</b><p>Un réglage secret que tu donnes au bot sans le mettre dans le code (clé IA, session…). Render les garde pour toi et les redonne au bot à chaque démarrage.</p></div>
+            <div class="callout"><b>💡 C'est quoi une « variable d'environnement » ?</b><p>Un réglage secret que tu donnes au bot sans le mettre dans le code (clé IA, session…). Ici ce sont les <b>Secrets</b> GitHub : ils sont chiffrés, masqués dans les logs, et redonnés au bot à chaque démarrage.</p></div>
             <div class="envgen" style="margin-top:12px">
-              <p class="field-hint">Astuce : prépare tes valeurs ici, puis copie-les dans Render 👇</p>
+              <p class="field-hint">Astuce : prépare tes valeurs ici, puis crée un secret GitHub pour chaque ligne (nom = avant le « = », valeur = après) 👇</p>
               <div class="envgen-form">
                 <label>Nom du bot <input id="envBot" value="Nova" maxlength="40" autocomplete="off"></label>
                 <label>Ton prénom <input id="envOwner" placeholder="Alexandre" maxlength="40" autocomplete="off"></label>
@@ -383,10 +382,11 @@
           </div></li>
 
           <li data-reveal><span class="tl-dot">7</span><div class="tl-card glass">
-            <h3>(Optionnel) Garder la mémoire + rester éveillé</h3>
+            <h3>(Optionnel) Garder la mémoire + gérer le bot</h3>
             <ol class="mini-steps">
-              <li><b>Mémoire :</b> sur Render gratuit, le disque s'efface à chaque redémarrage. Pour que le bot se souvienne de tout, crée une base gratuite <a href="https://www.mongodb.com/atlas" target="_blank" rel="noopener noreferrer">MongoDB Atlas</a> (cluster M0), puis ajoute la variable <code>MONGODB_URI</code> sur Render.</li>
-              <li><b>Rester éveillé :</b> le bot se « visite » tout seul toutes les 10 min. Pour plus de sûreté, crée une sonde gratuite <a href="https://uptimerobot.com" target="_blank" rel="noopener noreferrer">UptimeRobot</a> (type HTTP) sur <code>https://ton-bot.onrender.com/health</code> toutes les 5 min.</li>
+              <li><b>Mémoire :</b> le disque de GitHub Actions s'efface à chaque run (~6 h). Pour que le bot se souvienne de tout, crée une base gratuite <a href="https://www.mongodb.com/atlas" target="_blank" rel="noopener noreferrer">MongoDB Atlas</a> (cluster M0), puis ajoute le secret <code>MONGODB_URI</code>. (Dans Atlas : Network Access → autorise <code>0.0.0.0/0</code>, car les serveurs GitHub changent d'adresse.)</li>
+              <li><b>Rester allumé :</b> automatique. Le bot passe le relais à un nouveau run toutes les ~6 h (coupure d'environ 30 s) et un contrôle toutes les 30 min le relance s'il s'est arrêté. Rien à faire.</li>
+              <li><b>Arrêter le bot :</b> <b>Settings → Secrets and variables → Actions → onglet Variables</b> → crée <code>HOST_ENABLED</code> = <code>false</code>, puis dans l'onglet Actions annule le run en cours (« Cancel workflow »).</li>
             </ol>
           </div></li>
         </ol>
@@ -395,11 +395,11 @@
         <div class="panel glass" data-reveal>
           <h2 style="font-size:18px;margin:0 0 10px">🆘 Ça ne marche pas ? Le diagnostic express</h2>
           <div class="faq">
-            <details><summary>Le bot ne répond pas à .ping</summary><p>Va sur Render → ton service → <b>Logs</b>. Cherche une erreur. Le plus souvent : <code>NVIDIA_API_KEY</code> ou <code>SESSION_ID</code> mal collé (espace en trop, valeur incomplète). Recolle-les proprement dans <b>Environment</b>, puis <b>« Manual Deploy »</b>.</p></details>
+            <details><summary>Le bot ne répond pas à .ping</summary><p>Va dans l'onglet <b>Actions</b> de ton dépôt → dernier run → ouvre-le pour lire les <b>logs</b>. Cherche une erreur. Le plus souvent : <code>NVIDIA_API_KEY</code> ou <code>SESSION_ID</code> mal collé (espace en trop, valeur incomplète). Recrée le secret proprement, puis relance avec <b>« Run workflow »</b>.</p></details>
             <details><summary>« Code incorrect » pendant l'appairage</summary><p>Le code expire en ~3 min. Redemande un code ici et saisis-le tout de suite. Vérifie le numéro : indicatif du pays, sans le 0 du début.</p></details>
-            <details><summary>Le bot affiche « Déconnecté »</summary><p>L'appareil a été retiré dans WhatsApp (Réglages → Appareils connectés). Refais l'appairage ici (étape 3), puis remplace <code>SESSION_ID</code> sur Render.</p></details>
-            <details><summary>« Ouvert ailleurs »</summary><p>Le même SESSION_ID tourne à deux endroits (ex. ton PC + Render). N'en garde qu'un seul : arrête l'autre.</p></details>
-            <details><summary>Render me demande une carte / c'est payant ?</summary><p>Choisis le plan <b>Free</b>. L'offre gratuite donne 750 h/mois, assez pour un bot allumé 24 h/24. Pas de carte nécessaire pour le plan Free.</p></details>
+            <details><summary>Le bot affiche « Déconnecté »</summary><p>L'appareil a été retiré dans WhatsApp (Réglages → Appareils connectés). Refais l'appairage ici (étape 3), puis remplace le secret <code>SESSION_ID</code> sur GitHub et relance le workflow.</p></details>
+            <details><summary>« Ouvert ailleurs »</summary><p>Le même SESSION_ID tourne à deux endroits (ex. ton PC + GitHub Actions, ou deux dépôts). N'en garde qu'un seul : arrête l'autre.</p></details>
+            <details><summary>C'est vraiment gratuit ? Il me faut une carte ?</summary><p>Oui, gratuit et sans carte tant que ton dépôt est <b>public</b> : les minutes GitHub Actions sont illimitées pour les dépôts publics. En dépôt privé, tu n'as que 2 000 min/mois, ce qui ne suffit pas pour un bot allumé 24 h/24.</p></details>
             <details><summary>J'ai perdu mon SESSION_ID</summary><p>Envoie <code><span class="js-prefix">.</span>session</code> dans ta discussion « Moi » : le bot te le renvoie. Sinon refais l'appairage ici, c'est illimité.</p></details>
           </div>
         </div>
@@ -410,9 +410,9 @@
             <details><summary>Clé API</summary><p>Un mot de passe spécial qui autorise ton bot à utiliser un service (ici l'IA NVIDIA). Elle commence par <code>nvapi-</code>.</p></details>
             <details><summary>SESSION_ID</summary><p>La « carte d'identité » de la connexion WhatsApp de ton bot. Il commence par <code>WAI~</code>. Secret, comme un mot de passe.</p></details>
             <details><summary>Dépôt (repository)</summary><p>Un dossier de code sur GitHub. « Use this template » en crée une copie pour toi.</p></details>
-            <details><summary>Variable d'environnement</summary><p>Un réglage donné au bot en dehors du code (clé, session, prénom…). Sur Render : onglet <b>Environment</b>.</p></details>
-            <details><summary>Blueprint</summary><p>Sur Render, une façon de déployer automatiquement à partir du fichier <code>render.yaml</code> présent dans le dépôt.</p></details>
-            <details><summary>Déploiement / Deploy</summary><p>L'action de mettre ton bot en ligne. « Manual Deploy » = relancer une mise en ligne.</p></details>
+            <details><summary>Variable d'environnement</summary><p>Un réglage donné au bot en dehors du code (clé, session, prénom…). Sur GitHub : <b>Settings → Secrets and variables → Actions</b>.</p></details>
+            <details><summary>GitHub Actions</summary><p>Le « robot » de GitHub. Il exécute le fichier <code>.github/workflows/bot.yml</code> de ton dépôt, qui démarre le bot et le relance toutes les ~6 h.</p></details>
+            <details><summary>Run workflow</summary><p>Le bouton (onglet Actions) qui met ton bot en ligne ou le relance.</p></details>
           </div>
         </div>
         </div>
@@ -427,9 +427,9 @@
         <details data-reveal><summary>« Code incorrect » dans WhatsApp</summary><p>Le code expire vite (environ 3 minutes) : redemande un code et saisis-le tout de suite. Vérifie le numéro : indicatif du pays, sans le 0 du début.</p></details>
         <details data-reveal><summary>Pourquoi un captcha ?</summary><p>Pour bloquer les robots qui pourraient saturer le service ou marteler WhatsApp. C'est Cloudflare Turnstile (gratuit, sans compte). Les appairages restent <b>illimités</b> pour les humains.</p></details>
         <details data-reveal><summary>Est-ce que ce site garde ma session ou lit mes messages ?</summary><p>Non. Ta session vit <b>en mémoire</b> le temps de te montrer le SESSION_ID, puis elle est effacée (10 minutes max, ou dès que tu cliques « J'ai copié »). Aucun identifiant n'est écrit sur disque ou en base, et le site ignore tous les messages. Seules des stats anonymisées (numéros masqués) sont gardées pour l'admin.</p></details>
-        <details data-reveal><summary>Qui héberge mon bot ? Qui paie l'IA ?</summary><p>Toi ! Le bot est open source : tu le déploies sur ton propre Render (gratuit) avec ta propre clé NVIDIA. Ce site ne fait que générer le SESSION_ID.</p></details>
+        <details data-reveal><summary>Qui héberge mon bot ? Qui paie l'IA ?</summary><p>Toi ! Le bot est open source : tu le fais tourner sur ton propre GitHub Actions (gratuit) avec ta propre clé NVIDIA. Ce site ne fait que générer le SESSION_ID.</p></details>
         <details data-reveal><summary>Mon bot affiche « Déconnecté » ou « Ouvert ailleurs »</summary><p>« Déconnecté » : l'appareil a été retiré dans WhatsApp → refais l'appairage ici et remplace <code>SESSION_ID</code>. « Ouvert ailleurs » : le même SESSION_ID tourne à deux endroits → n'en garde qu'un seul.</p></details>
-        <details data-reveal><summary>J'ai perdu mon SESSION_ID</summary><p>Envoie <code><span class="js-prefix">.</span>session</code> dans ta discussion « Moi » : le bot te le renvoie. Sinon refais l'appairage ici (illimité) et remplace la variable sur Render.</p></details>
+        <details data-reveal><summary>J'ai perdu mon SESSION_ID</summary><p>Envoie <code><span class="js-prefix">.</span>session</code> dans ta discussion « Moi » : le bot te le renvoie. Sinon refais l'appairage ici (illimité) et remplace le secret SESSION_ID sur GitHub.</p></details>
         <details data-reveal><summary>Le site met du temps à s'ouvrir</summary><p>Le service gratuit s'endort quand personne ne l'utilise : la première visite le réveille (environ une minute). Ton bot à toi reste éveillé 24 h/24 grâce à son auto-ping.</p></details>
         <details data-reveal><summary>Est-ce officiel ? Est-ce que je risque quelque chose ?</summary><p>Le bot utilise <a href="https://github.com/WhiskeySockets/Baileys" target="_blank" rel="noopener noreferrer">Baileys</a>, non officiel, ni fourni ni approuvé par WhatsApp/Meta. Une utilisation abusive (spam, envois en masse) peut faire bannir ton numéro. Usage personnel, et préviens tes proches qu'une IA peut leur répondre.</p></details>
         <details data-reveal><summary>« Le serveur est momentanément saturé »</summary><p>Protection anti-crash : quand la mémoire du serveur est pleine, les nouveaux appairages attendent une minute. Les sessions se libèrent toutes seules : réessaie, ça repart.</p></details>

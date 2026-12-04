@@ -14,7 +14,7 @@ async function test(name, fn) {
   catch (err) { failed++; console.error('FAIL ' + name + ' :: ' + (err?.message || err)) }
 }
 const silentLog = { info() {}, warn() {}, error() {}, debug() {} }
-const cfg = { pairTtlMs: 240000, sessionTtlMs: 600000, socketGraceMs: 60000, memoryGuardMb: 0, adminPassword: 'admin-test', turnstileSiteKey: '', turnstileSecret: '', isRender: false, repoUrl: 'https://github.com/Chevalier577pro/WhatsApp-ai-bot', botName: 'Nova', prefix: '.' }
+const cfg = { pairTtlMs: 240000, sessionTtlMs: 600000, socketGraceMs: 60000, memoryGuardMb: 0, adminPassword: 'admin-test', turnstileSiteKey: '', turnstileSecret: '', captchaRequired: false, repoUrl: 'https://github.com/Chevalier577pro/WhatsApp-ai-bot', botName: 'Nova', prefix: '.' }
 const sockets = []
 function fakeSocket(opts) {
   const ev = new EventEmitter()

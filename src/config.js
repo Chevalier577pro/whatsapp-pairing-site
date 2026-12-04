@@ -29,9 +29,13 @@ export const config = Object.freeze({
   repoUrl: env('PUBLIC_REPO_URL', 'https://github.com/Chevalier577pro/WhatsApp-ai-bot'),
   botName: env('BOT_NAME', 'Nova'),
   prefix: env('PREFIX', '.'),
-  externalUrl: env('RENDER_EXTERNAL_URL', env('PUBLIC_URL')).replace(/\/+$/, ''),
+  externalUrl: env('PUBLIC_URL').replace(/\/+$/, ''),
+  // Statut du bot dans /admin : lu dans MongoDB (le bot y écrit un signal de vie toutes les minutes).
+  // OWNER_BOT_URL reste possible si ton bot est joignable en HTTP (/health).
   ownerBotUrl: env('OWNER_BOT_URL', ''),
-  isRender: Boolean(process.env.RENDER),
+  ownerBotDb: env('OWNER_BOT_DB', 'whatsapp_ai_bot'),
+  // Captcha obligatoire dès que le site est public (GitHub Actions) ; REQUIRE_CAPTCHA=false pour le désactiver.
+  captchaRequired: env('REQUIRE_CAPTCHA') ? !/^(0|false|no|non)$/i.test(env('REQUIRE_CAPTCHA')) : Boolean(process.env.GITHUB_ACTIONS),
   mongoUri: env('MONGODB_URI'),
   mongoDb: env('MONGODB_DB', 'whatsapp_pairing_site'),
   dataDir: path.resolve(env('DATA_DIR', './data')),

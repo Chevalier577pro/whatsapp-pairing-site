@@ -276,7 +276,7 @@
     stopPoll(); stopTick()
     state.wiped = true
     $('wipeBtn').disabled = true
-    $('doneCountdown').textContent = '🧹 Effacé du serveur. Ta copie reste valable : colle-la dans SESSION_ID sur Render.'
+    $('doneCountdown').textContent = '🧹 Effacé du serveur. Ta copie reste valable : ajoute-la dans le secret SESSION_ID de GitHub.'
     msg('doneMsg', '✅ Plus aucune trace de ta session sur ce serveur.', 'ok')
     state.pair = null; savePair()
   })
@@ -337,7 +337,7 @@
   function updateEnv() {
     const sid = $('sessionId').value || ''
     $('envOut').textContent = [
-      '# Render → Environment (ou fichier .env)',
+      '# GitHub → Settings → Secrets and variables → Actions (un secret par ligne)',
       'NVIDIA_API_KEY=nvapi-ta-cle-ici',
       'SESSION_ID=' + sid,
       'BOT_NAME=' + ($('envBot').value || 'Nova'),
@@ -413,7 +413,7 @@
     updateEnv(); saveWizard()
   }
   function updateEnv() {
-    const lines = ['# Render → Environment', 'NVIDIA_API_KEY=' + (wizard.nvKey || ''), 'SESSION_ID=' + (wizard.sessionId || ''), 'BOT_NAME=' + ($('envBot')?.value || 'Nova'), 'OWNER_NAME=' + ($('envOwner')?.value || '')]
+    const lines = ['# GitHub → Settings → Secrets and variables → Actions (un secret par ligne)', 'NVIDIA_API_KEY=' + (wizard.nvKey || ''), 'SESSION_ID=' + (wizard.sessionId || ''), 'BOT_NAME=' + ($('envBot')?.value || 'Nova'), 'OWNER_NAME=' + ($('envOwner')?.value || '')]
     const el = $('envOut'); if (el) el.textContent = lines.join('\n')
   }
   const wiz = document.querySelector('.wizard')

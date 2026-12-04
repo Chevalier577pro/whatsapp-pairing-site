@@ -1,0 +1,70 @@
+name: Site d'appairage (24h/24)
+
+# Remplace Render : le site tourne dans un job GitHub Actions (6 h max), qui passe le relais
+# à un nouveau run ~4 min avant la fin. Le cron relance la chaîne si elle s'est interrompue.
+# Pour ARRÊTER le site : Settings → Secrets and variables → Actions → Variables → HOST_ENABLED=false,
+# puis annule le run en cours (onglet Actions).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/30 * * * *'
+
+permissions:
+  contents: write   # publie la redirection fixe sur la branche gh-pages
+  actions: write    # lance le run suivant (relais)
+
+jobs:
+  host:
+    name: Héberger le site
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    env:
+      WORKFLOW_FILE: site.yml
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - name: Heure de départ
+        run: echo "JOB_START_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v4
+
+      - name: Faut-il démarrer ?
+        id: guard
+        env:
+          HOST_ENABLED: ${{ vars.HOST_ENABLED }}
+        run: node scripts/actions-host.mjs --guard
+
+      - uses: actions/setup-node@v4
+        if: steps.guard.outputs.skip != 'true'
+        with:
+          node-version: 22
+
+      - name: Installer les dépendances
+        if: steps.guard.outputs.skip != 'true'
+        run: npm install --omit=dev --no-audit --no-fund
+
+      - name: Site + tunnel public
+        if: steps.guard.outputs.skip != 'true'
+        env:
+          HOST_ENABLED: ${{ vars.HOST_ENABLED }}
+          RUN_MINUTES: ${{ vars.RUN_MINUTES }}
+          # ── Secrets (Settings → Secrets and variables → Actions → Secrets) ──
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          TURNSTILE_SITE_KEY: ${{ secrets.TURNSTILE_SITE_KEY }}
+          TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+          CLOUDFLARE_TUNNEL_TOKEN: ${{ secrets.CLOUDFLARE_TUNNEL_TOKEN }}
+          NGROK_AUTHTOKEN: ${{ secrets.NGROK_AUTHTOKEN }}
+          OWNER_BOT_URL: ${{ secrets.OWNER_BOT_URL }}
+          # ── Variables (non secrètes, facultatives) ──
+          MONGODB_DB: ${{ vars.MONGODB_DB || secrets.MONGODB_DB }}
+          OWNER_BOT_DB: ${{ vars.OWNER_BOT_DB || secrets.OWNER_BOT_DB }}
+          PUBLIC_URL: ${{ vars.PUBLIC_URL || secrets.PUBLIC_URL }}
+          NGROK_DOMAIN: ${{ vars.NGROK_DOMAIN || secrets.NGROK_DOMAIN }}
+          REQUIRE_CAPTCHA: ${{ vars.REQUIRE_CAPTCHA || secrets.REQUIRE_CAPTCHA }}
+          PUBLIC_REPO_URL: ${{ vars.PUBLIC_REPO_URL || secrets.PUBLIC_REPO_URL }}
+          BOT_NAME: ${{ vars.BOT_NAME || secrets.BOT_NAME }}
+          PREFIX: ${{ vars.PREFIX || secrets.PREFIX }}
+          LOG_LEVEL: ${{ vars.LOG_LEVEL || secrets.LOG_LEVEL }}
+          MEMORY_GUARD_MB: ${{ vars.MEMORY_GUARD_MB || '6000' }}
+        run: node scripts/actions-host.mjs

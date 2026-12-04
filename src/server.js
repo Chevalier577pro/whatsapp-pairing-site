@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { normalizePhone, maskNumber } from './utils/phone.js'
 import { verifyTurnstile } from './turnstile.js'
 import { Stats } from './stats.js'
+import { createOwnerBotProbe } from './ownerBot.js'
 const PUBLIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'web', 'public')
 const ASSETS_DIR = path.join(PUBLIC_DIR, 'assets')
 const ASSET_TYPES = { '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json; charset=utf-8' }
@@ -43,6 +44,7 @@ async function sendAsset(res, rawName, head) {
 /** Site PUBLIC multi-visiteurs (illimité) + /admin privé. Sessions en RAM uniquement. */
 export function createSiteServer({ pool, kv, config, log }) {
   const stats = new Stats(kv)
+  const ownerBot = createOwnerBotProbe({ mongoUri: config.mongoUri, dbName: config.ownerBotDb, log })
   const captchaEnabled = Boolean(config.turnstileSiteKey && config.turnstileSecret)
   const logs = []
   const note = (level, msg) => { logs.push({ at: Date.now(), level, msg }); if (logs.length > 150) logs.shift() }
@@ -106,7 +108,7 @@ export function createSiteServer({ pool, kv, config, log }) {
   }
   async function checkCaptcha(token, ip) {
     if (!captchaEnabled) {
-      if (config.isRender) throw new HttpError(503, 'Captcha non configuré côté serveur (TURNSTILE_SITE_KEY / TURNSTILE_SECRET_KEY).')
+      if (config.captchaRequired) throw new HttpError(503, 'Captcha non configuré côté serveur (TURNSTILE_SITE_KEY / TURNSTILE_SECRET_KEY).')
       return
     }
     const res = await verifyTurnstile({ secret: config.turnstileSecret, token, ip })
@@ -170,13 +172,17 @@ export function createSiteServer({ pool, kv, config, log }) {
       }
       case 'GET /api/admin/bot': {
         requireAdmin(req)
-        if (!config.ownerBotUrl) return send(res, 200, { configured: false })
+        // 1) Signal de vie écrit par le bot dans MongoDB (GitHub Actions : le bot n'a pas d'URL publique)
+        const hb = await ownerBot.read()
+        if (hb) return send(res, 200, { configured: true, source: 'mongodb', reachable: hb.fresh, status: hb.status, uptime: hb.uptime, connected: hb.fresh && hb.status === 'connected', runUrl: hb.runUrl, lastSeen: hb.at })
+        // 2) Sinon : sonde HTTP /health si OWNER_BOT_URL est défini
+        if (!config.ownerBotUrl) return send(res, 200, { configured: false, mongo: ownerBot.enabled })
         try {
           const r = await fetch(config.ownerBotUrl.replace(/\/+$/, '') + '/health', { signal: AbortSignal.timeout(8000) })
           const d = await r.json().catch(() => ({}))
-          return send(res, 200, { configured: true, reachable: r.ok, status: d.status || null, uptime: d.uptime ?? null, connected: d.status === 'connected' })
+          return send(res, 200, { configured: true, source: 'http', reachable: r.ok, status: d.status || null, uptime: d.uptime ?? null, connected: d.status === 'connected' })
         } catch {
-          return send(res, 200, { configured: true, reachable: false, status: null, uptime: null, connected: false })
+          return send(res, 200, { configured: true, source: 'http', reachable: false, status: null, uptime: null, connected: false })
         }
       }
       case 'GET /api/admin/overview': {
