@@ -22,7 +22,7 @@
   const ago = (ts) => { if (!ts) return '–'; const s = Math.max(0, Math.round((Date.now() - ts) / 1000)); if (s < 60) return s + ' s'; if (s < 3600) return Math.floor(s / 60) + ' min'; return Math.floor(s / 3600) + ' h' }
   const inMs = (ts) => { const s = Math.max(0, Math.round((ts - Date.now()) / 1000)); return s < 60 ? s + ' s' : Math.floor(s / 60) + ' min' }
   const hhmm = (ts) => new Date(ts).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' })
-  const ST = { connecting: 'connexion…', waiting_pair: 'code affiché', waiting_qr: 'QR affiché', connected: 'SESSION_ID prêt', failed: 'échec' }
+  const ST = { connecting: 'connexion…', waiting_pair: 'code affiché', waiting_qr: 'QR affiché', linking: 'liaison en cours…', connected: 'SESSION_ID prêt', failed: 'échec' }
 
 
   function showDash() { $('loginPane').style.display = 'none'; $('dashPane').classList.remove('hidden'); $('dashPane').style.display = 'grid'; $('refreshBtn').classList.remove('hidden'); $('logoutAdm').classList.remove('hidden') }

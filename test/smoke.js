@@ -85,6 +85,37 @@ await test('Pool : code -> SESSION_ID -> effacement', async () => {
   assert.deepEqual(events, ['started', 'connected', 'canceled'])
   pool.stop()
 })
+await test('Pool : appairage -> 515 restartRequired -> reconnexion avec les mêmes creds', async () => {
+  for (const phone of ['33612345678', null]) {
+    const pool = newPool()
+    const s = await pool.start({ phone, ip: '7.7.7.7' })
+    const first = sockets.at(-1)
+    const credsBefore = first.authState.creds
+    first.ev.emit('connection.update', { isNewLogin: true, qr: undefined })
+    assert.equal(pool.statusFor(s.id, s.token).status, 'linking')
+    first.simulateClose(515) // WhatsApp coupe après "pair-success"
+    assert.notEqual(pool.statusFor(s.id, s.token).status, 'failed')
+    await new Promise((r) => setTimeout(r, 900))
+    const second = sockets.at(-1)
+    assert.notEqual(second, first, 'un nouveau socket doit être créé')
+    assert.equal(second.authState.creds, credsBefore, 'mêmes identifiants réutilisés')
+    // l'ancien socket ne doit plus rien pouvoir changer
+    first.simulateClose(515)
+    second.simulateOpen()
+    const done = pool.statusFor(s.id, s.token)
+    assert.equal(done.status, 'connected')
+    assert.ok(hasValidSession(decodeSession(done.sessionId)))
+    pool.stop()
+  }
+})
+await test('Pool : refus WhatsApp (401) pendant la liaison = échec', async () => {
+  const pool = newPool()
+  const s = await pool.start({ phone: '33612345678', ip: '7.7.7.8' })
+  sockets.at(-1).ev.emit('connection.update', { isNewLogin: true })
+  sockets.at(-1).simulateClose(401)
+  assert.equal(pool.statusFor(s.id, s.token).status, 'failed')
+  pool.stop()
+})
 await test('Pool : QR, echec, kill, expiration', async () => {
   const pool = newPool()
   const q = await pool.start({ phone: null, ip: '8.8.8.8' })

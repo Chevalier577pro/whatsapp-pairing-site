@@ -175,6 +175,7 @@
       state.codeExpires = v.codeExpiresAt || state.codeExpires
     }
     if (v.status === 'waiting_qr' && v.qr && $('qrImg').src !== v.qr) $('qrImg').src = v.qr
+    if (v.status === 'linking' && !state.linkingShown) { state.linkingShown = true; toast('🔗 Appairage validé, finalisation… ne ferme pas la page.') }
     if (v.status === 'connected') {
       stopPoll()
       state.wiped = false
@@ -206,7 +207,7 @@
     msg(msgId, 'Connexion à WhatsApp… (jusqu’à 45 s)', '')
     try {
       const r = await api(mode === 'code' ? '/api/pair' : '/api/qr', { method: 'POST', body: { phone } })
-      state.pair = { id: r.id, token: r.token, mode }; savePair()
+      state.linkingShown = false; state.pair = { id: r.id, token: r.token, mode }; savePair()
       msg(msgId, '')
       $('waitTitle').textContent = mode === 'code' ? 'Saisis le code dans WhatsApp' : 'Scanne le QR avec WhatsApp'
       $('waitSub').textContent = 'En attente de la validation sur ton téléphone…'
