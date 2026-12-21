@@ -5,9 +5,12 @@ n'importe qui génère son **SESSION_ID** ici (code à 8 caractères ou QR code)
 sur son propre **GitHub Actions** avec sa propre clé NVIDIA. Ce dépôt ne contient **que le site**, pas le bot.
 
 Le site présente aussi les **fonctionnalités du bot** (assistant IA, appels vocaux gratuits `.aicall`/`.autoaicall`,
-recherche Internet gratuite `.web`, vision, génération d'images/vidéos, musique…) et un **catalogue complet des
-commandes** (`src/web/public/assets/catalog.json`, 56 commandes réparties en 9 catégories) avec recherche et filtres
-par catégorie.
+notes vocales `.vocal` / `.ecoute`, plage silencieuse `.nuit`, recherche Internet gratuite `.web`, vision, génération
+d'images/vidéos, musique…), une section **« Nouveautés »** (notes vocales dans les deux sens, appels programmés,
+commandes vocales en appel « cherche sur Internet… » / « raccroche », mode nuit), un **tutoriel illustré** (chaque étape
+avec sa capture stylisée et un tableau **« Quelle clé pour quoi ? »** : NVIDIA obligatoire, Z.ai / Groq / Gemini /
+MongoDB facultatifs gratuits, recherche Internet sans clé) et un **catalogue complet des commandes**
+(`src/web/public/assets/catalog.json`, 59 commandes réparties en 9 catégories) avec recherche et filtres par catégorie.
 
 ## Fonctionnement
 
@@ -21,7 +24,7 @@ par catégorie.
 
 | Route | Accès | Rôle |
 | --- | --- | --- |
-| `GET /` | public | page d'appairage + tuto + catalogue des commandes |
+| `GET /` | public | page d'appairage + nouveautés + fonctionnalités + catalogue des commandes + tuto illustré + « Quelle clé pour quoi ? » + FAQ |
 | `POST /api/pair` | public | appairage par code → id, token, code |
 | `POST /api/qr` | public | appairage QR → id, token, qr |
 | `GET /api/session/:id` | token visiteur | statut → code/QR → SESSION_ID |

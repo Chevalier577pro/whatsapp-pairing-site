@@ -275,10 +275,10 @@
         '<span class="cmd-emoji" aria-hidden="true">' + (CAT_EMOJI[c.cat] || '•') + '</span>' +
         '<span><span class="cmd-name">' + p + esc(c.cmd) + '</span><span class="cmd-args">' + esc(c.args) + '</span>' + ((c.cat === 'media' || c.cat === 'prog') ? '<span class="badge-public">ouvert à tous</span>' : '') + '<span class="cmd-short">' + esc(c.short) + '</span></span>' +
         '<svg class="cmd-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' +
-        '<div class="cmd-body"><div class="cmd-body-inner"><p>' + esc(detail) + '</p>' +
+        '<div class="cmd-body"><div><div class="cmd-body-inner"><p>' + esc(detail) + '</p>' +
         (c.examples?.length ? '<div class="cmd-ex">' + c.examples.map((x) => '<button class="ex" type="button" data-copy="' + esc(p + x) + '">' + esc(p + x) + '</button>').join('') + '</div>' : '') +
         (c.aliases?.length ? '<p class="cmd-alias">Autres noms : ' + c.aliases.map((a) => '<code>' + p + esc(a) + '</code>').join(' ') + '</p>' : '') +
-        '</div></div></article>'
+        '</div></div></div></article>'
     }).join('')
     $('cmdCount').textContent = list.length + ' commande' + (list.length > 1 ? 's' : '')
     $('cmdEmpty').classList.toggle('hidden', list.length > 0)
@@ -307,7 +307,7 @@
   function updateEnv() {
     const sid = $('sessionId').value || ''
     $('envOut').textContent = [
-      '# GitHub → Settings → Secrets and variables → Actions (un secret par ligne)',
+      '# Secrets GitHub (un par ligne)',
       'NVIDIA_API_KEY=nvapi-ta-cle-ici',
       'SESSION_ID=' + sid,
       'BOT_NAME=' + ($('envBot').value || 'Nova'),
@@ -363,7 +363,7 @@
     $('wizardPrev').classList.toggle('hidden', wizard.step === 1)
     $('wizardNext').classList.toggle('hidden', wizard.step === wizard.total)
     $('wizardReset').classList.toggle('hidden', wizard.step !== wizard.total)
-    updateEnv(); saveWizard()
+    updateWizardEnv(); saveWizard()
   }
   function restoreTasks() {
     document.querySelectorAll('.task input').forEach((cb) => { if (wizard.tasks[cb.dataset.task]) cb.checked = true })
@@ -376,16 +376,17 @@
     const ok = /^nvapi-[A-Za-z0-9_-]{20,}$/.test(v)
     $('nvStatus').textContent = v ? (ok ? '✅' : '❌') : ''
     $('nvStatus').title = v ? (ok ? 'Format valide' : 'Doit commencer par nvapi-') : ''
-    updateEnv(); saveWizard()
+    updateWizardEnv(); saveWizard()
   }
   function validateSession() {
     const v = $('sessionId').value.trim(); wizard.sessionId = v
     const ok = /^WAI~[A-Za-z0-9_-]{20,}$/.test(v)
     $('sessionStatus').textContent = v ? (ok ? '✅' : '❌') : ''
     $('sessionStatus').title = v ? (ok ? 'Format valide' : 'Doit commencer par WAI~') : ''
-    updateEnv(); saveWizard()
+    updateWizardEnv(); saveWizard()
   }
-  function updateEnv() {
+  // Nom distinct de la fonction de la page : sans le wizard, updateEnv garde TIME_ZONE et les clés facultatives
+  function updateWizardEnv() {
     const lines = ['# GitHub → Settings → Secrets and variables → Actions (un secret par ligne)', 'NVIDIA_API_KEY=' + (wizard.nvKey || ''), 'SESSION_ID=' + (wizard.sessionId || ''), 'BOT_NAME=' + ($('envBot')?.value || 'Nova'), 'OWNER_NAME=' + ($('envOwner')?.value || '')]
     const el = $('envOut'); if (el) el.textContent = lines.join('\n')
   }
@@ -395,7 +396,7 @@
     document.addEventListener('change', (e) => { const cb = e.target.closest('.task input'); if (cb) { wizard.tasks[cb.dataset.task] = cb.checked; updateWizard() } })
     $('nvKey')?.addEventListener('input', validateNvKey)
     $('sessionId')?.addEventListener('input', validateSession)
-    for (const id of ['envBot', 'envOwner', 'envTz']) $(id)?.addEventListener('input', updateEnv)
+    for (const id of ['envBot', 'envOwner', 'envTz']) $(id)?.addEventListener('input', updateWizardEnv)
     $('wizardPrev').addEventListener('click', () => { if (wizard.step > 1) { wizard.step--; updateWizard() } })
     $('wizardNext').addEventListener('click', () => { if (wizard.step < wizard.total) { wizard.step++; updateWizard() } })
     $('wizardReset').addEventListener('click', () => {

@@ -8,7 +8,7 @@
 <meta name="description" content="Génère ton SESSION_ID WhatsApp en une minute (code ou QR, gratuit et illimité) puis déploie ton propre bot IA open source sur GitHub Actions (gratuit).">
 <title>Appairage WhatsApp · Bot IA</title>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=1">
+<link rel="stylesheet" href="/assets/style.css?v=2">
 <style>
   .seg{grid-template-columns:repeat(2,1fr)}
   .seg-ind{width:calc((100% - 10px)/2)}
@@ -28,7 +28,7 @@
       <span class="brand-name"><span class="js-botname">Nova</span><small>Appairage WhatsApp</small></span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Sections">
-      <a href="#connect">Appairage</a><a href="#features">Fonctionnalités</a><a href="#commands">Commandes</a><a href="#guide">Installation</a><a href="#faq">FAQ</a>
+      <a href="#connect">Appairage</a><a href="#news">Nouveautés</a><a href="#features">Fonctionnalités</a><a href="#commands">Commandes</a><a href="#guide">Installation</a><a href="#faq">FAQ</a>
     </nav>
     <div class="nav-actions">
       <a class="status-pill" id="navStatus" href="#connect" title="État du service"><span class="dot"></span><span id="navStatusText">…</span></a>
@@ -46,13 +46,13 @@
       <div class="hero-copy">
         <span class="eyebrow"><span class="spark" aria-hidden="true"></span>Gratuit · illimité · sans inscription</span>
         <h1 class="hero-title">Ton SESSION_ID WhatsApp,<br><span class="grad">en une minute.</span></h1>
-        <p class="hero-sub">Ce site connecte ton compte comme <b>WhatsApp Web</b> (code ou QR) et te donne ton <b>SESSION_ID</b>. Copie-le, déploie <b>ton propre bot IA</b> open source sur GitHub Actions avec ta clé NVIDIA, et <b class="js-botname">Nova</b> répond à tes contacts depuis <b>ton numéro</b>. En plus : <b>appels vocaux IA</b>, <b>recherche Internet</b> et génération d'images/vidéos.</p>
+        <p class="hero-sub">Ce site connecte ton compte comme <b>WhatsApp Web</b> (code ou QR) et te donne ton <b>SESSION_ID</b>. Copie-le, déploie <b>ton propre bot IA</b> open source sur GitHub Actions avec ta clé NVIDIA, et <b class="js-botname">Nova</b> répond à tes contacts depuis <b>ton numéro</b>. En plus : <b>appels vocaux IA</b> (programmables), <b>notes vocales</b>, <b>recherche Internet</b> et génération d'images/vidéos.</p>
         <div class="hero-cta">
           <a class="btn btn-primary btn-lg" href="#connect">Créer mon SESSION_ID <span aria-hidden="true">→</span></a>
           <a class="btn btn-ghost btn-lg" href="#guide">Déployer mon bot</a>
         </div>
         <dl class="hero-stats">
-          <div><dt><span class="counter" data-count="56">0</span></dt><dd>commandes</dd></div>
+          <div><dt><span class="counter" data-count="59">0</span></dt><dd>commandes</dd></div>
           <div><dt>∞</dt><dd>appairages</dd></div>
           <div><dt>0</dt><dd>session stockée</dd></div>
           <div><dt>100 %</dt><dd>gratuit</dd></div>
@@ -234,7 +234,7 @@
         <article class="card tilt span-2" data-reveal>
           <div class="card-ico">📞</div>
           <h3>Appels vocaux IA <code><span class="js-prefix">.</span>aicall</code> <code><span class="js-prefix">.</span>autoaicall</code></h3>
-          <p><b class="js-botname">Nova</b> passe de <b>vrais appels WhatsApp</b> et parle à la voix : elle écoute en français, répond en ~1 seconde, se tait si on lui coupe la parole, choisit sa voix (<code><span class="js-prefix">.</span>voix</code>) et t'envoie la transcription complète dans « Moi ». <code><span class="js-prefix">.</span>autoaicall</code> répond aux appels entrants d'un contact. Gratuit : voix Piper, écoute Groq/Gemini, IA Z.ai/Gemini (clés gratuites facultatives).</p>
+          <p><b class="js-botname">Nova</b> passe de <b>vrais appels WhatsApp</b> et parle à la voix : elle écoute en français, répond en ~1 seconde, se tait si on lui coupe la parole, choisit sa voix (<code><span class="js-prefix">.</span>voix</code>) et t'envoie la transcription complète dans « Moi ». <code><span class="js-prefix">.</span>autoaicall</code> répond aux appels entrants d'un contact. Tu peux <b>programmer un appel</b> (<code><span class="js-prefix">.</span>aicall +33… à 18h</code>) et lui parler pendant l'appel : « cherche sur Internet… », « raccroche ». Gratuit : voix Piper, écoute Groq/Gemini, IA Z.ai/Gemini (clés gratuites facultatives).</p>
           <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </article>
         <article class="card tilt span-2" data-reveal>
@@ -264,8 +264,105 @@
         <article class="card tilt" data-reveal>
           <div class="card-ico">📋</div>
           <h3>Menu numéroté</h3>
-          <p>28 options par thèmes avec tes réglages actuels, sans retenir une seule commande.</p>
+          <p>31 options par thèmes avec tes réglages actuels, sans retenir une seule commande.</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── Nouveautés ───────────── -->
+  <section id="news" class="section news">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Nouveautés · décembre 2026</p>
+        <h2>Les dernières fonctions <span class="grad">sorties du four</span></h2>
+        <p class="lead">Mises à jour gratuites, déjà incluses dans le bot : active-les depuis ta discussion « Moi ». Les réglages sont aussi dans <code><span class="js-prefix">.</span>menu</code> → 🎙️ Notes vocales &amp; nuit (n° 29 à 31).</p>
+      </div>
+
+      <div class="news-grid">
+        <article class="news-card glass" data-reveal>
+          <div class="news-head">
+            <span class="news-ico">🎙️</span>
+            <div>
+              <h3>Notes vocales : l'IA écoute… et répond à la voix</h3>
+              <p class="news-sub">Dans les deux sens, avec la voix Piper (la même que les appels) — gratuit, sans clé.</p>
+            </div>
+          </div>
+          <ul class="news-list">
+            <li><b>Elle comprend les notes vocales reçues</b> : chaque note est transcrite automatiquement (Groq Whisper, sinon Gemini, sinon whisper.cpp hors ligne) pour que l'IA la lise et y réponde.</li>
+            <li><b>Elle répond par une vraie note vocale</b> (bulle vocale OGG/Opus) : <code>.vocal auto</code> quand on lui envoie une note vocale, <code>.vocal on</code> pour toujours (les réponses courtes), <code>.vocal off</code> pour rester en texte.</li>
+            <li><code>.vocal test</code> envoie un exemple · <code>.ecoute off</code> coupe la transcription (activée par défaut).</li>
+          </ul>
+          <div class="mini-chat" aria-hidden="true">
+            <div class="b in vnote"><span class="vplay">▶</span><span class="vwave"><i style="height:6px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:10px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:8px"></i><i style="height:18px"></i><i style="height:12px"></i><i style="height:22px"></i><i style="height:9px"></i><i style="height:15px"></i><i style="height:7px"></i><i style="height:13px"></i><i style="height:6px"></i></span><span class="vdur">0:06</span><span class="vmic">🎤</span></div>
+            <div class="vtrans"><b>Transcription</b> · « Tu peux me dire la météo à Lyon demain ? »</div>
+            <div class="b out vnote"><span class="vplay">▶</span><span class="vwave"><i style="height:8px"></i><i style="height:18px"></i><i style="height:12px"></i><i style="height:22px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:24px"></i><i style="height:9px"></i><i style="height:14px"></i><i style="height:7px"></i><i style="height:19px"></i><i style="height:11px"></i><i style="height:6px"></i></span><span class="vdur">0:04</span><span class="vmic">🎤</span></div>
+          </div>
+        </article>
+
+        <article class="news-card glass" data-reveal>
+          <div class="news-head">
+            <span class="news-ico">⏰</span>
+            <div>
+              <h3>Appels programmés : <code>.aicall +33… à 18h</code></h3>
+              <p class="news-sub">Le bot appelle tout seul à l'heure dite et l'IA parle à ta place.</p>
+            </div>
+          </div>
+          <ul class="news-list">
+            <li>Dans la discussion d'un contact : <code>.aicall à demain 18h</code> suffit (pas besoin du numéro).</li>
+            <li>Ailleurs (« Moi », groupe…) : <code>.aicall +33612345678 à 18h</code>, <code>dans 2h</code>, <code>demain 9h</code>, <code>vendredi 18h</code>…</li>
+            <li>Visible dans <code>.programs</code>, annulable avec <code>.unprogram</code>. À l'heure dite, le bot appelle et te prévient dans « Moi ».</li>
+          </ul>
+          <div class="mini-chat" aria-hidden="true">
+            <div class="b out">.aicall +33612345678 à demain 18h</div>
+            <div class="b in">📅 <b>Programmé</b> (n°42) : 📞 Appel IA · 👤 Bob · demain 18:00<br><i>.programs pour voir · .unprogram 42 pour annuler</i></div>
+          </div>
+        </article>
+
+        <article class="news-card glass" data-reveal>
+          <div class="news-head">
+            <span class="news-ico">🗣️</span>
+            <div>
+              <h3>Pendant un appel, parle-lui : « cherche sur Internet… », « raccroche »</h3>
+              <p class="news-sub">Des commandes à voix haute, sans toucher au téléphone.</p>
+            </div>
+          </div>
+          <ul class="news-list">
+            <li>« <b>Cherche sur Internet la météo à Paris</b> » → l'IA fait la recherche tout de suite et lit la réponse à voix haute, même si la recherche automatique est coupée (<code>.web off</code>).</li>
+            <li>« <b>Raccroche</b> », « au revoir », « bonne journée » → l'IA dit au revoir et raccroche.</li>
+          </ul>
+          <div class="call-demo" aria-hidden="true">
+            <div class="call-top"><span class="call-dot"></span> Appel en cours · <b>Nova</b> · 00:42</div>
+            <div class="call-line"><span class="call-who">Bob</span><span class="call-say">Cherche sur Internet la météo à Paris…</span></div>
+            <div class="call-line ia"><span class="call-who">Nova</span><span class="call-say">Demain à Paris : beau soleil et 24 degrés.</span><span class="call-eq"><i></i><i></i><i></i><i></i></span></div>
+          </div>
+        </article>
+
+        <article class="news-card glass" data-reveal>
+          <div class="news-head">
+            <span class="news-ico">🌙</span>
+            <div>
+              <h3>Mode nuit : <code>.nuit 22h-8h</code></h3>
+              <p class="news-sub">Une plage silencieuse, à l'heure locale (<code>TIME_ZONE</code>, Europe/Paris par défaut).</p>
+            </div>
+          </div>
+          <ul class="news-list">
+            <li>Pendant la plage : <b>aucune réponse</b> de l'IA aux messages (ils restent en mémoire), <b>aucun appel entrant décroché</b> — ton téléphone sonne normalement — et <b>aucun appel programmé lancé</b> (tu es prévenu dans « Moi »).</li>
+            <li>Formats acceptés : <code>22h-8h</code>, <code>23h30-7h</code>, <code>23:00 à 6:30</code>, <code>entre 22h et 7h</code>, <code>minuit-8h</code>. <code>.nuit off</code> désactive.</li>
+          </ul>
+          <div class="night-demo" aria-hidden="true">
+            <div class="night-track"><span class="quiet">🌙 silencieux · 22h → 8h</span></div>
+            <div class="night-labels"><span>18h</span><span>20h</span><span>22h</span><span>0h</span><span>2h</span><span>4h</span><span>6h</span><span>8h</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="news-also" data-reveal>
+        <span class="news-also-t">Déjà en ligne</span>
+        <a href="#features">🔎 Recherche Internet gratuite <code>.web</code></a>
+        <a href="#features">📞 Réponse aux appels entrants <code>.autoaicall</code></a>
+        <a href="#features">🎵 Musique &amp; vidéos <code>.song</code> · <code>.video</code></a>
+        <a href="#features">👁️ Vision &amp; génération d'images</a>
       </div>
     </div>
   </section>
@@ -297,7 +394,75 @@
 
       <div class="callout" data-reveal style="margin-bottom:22px">
         <b>🧭 Ce que tu vas faire (vue d'ensemble)</b>
-        <p>Tu vas créer compte GitHub, obtenir une « clé » IA NVIDIA (pour le chat, la vision et les images), connecter ton WhatsApp ici pour récupérer ton <b>SESSION_ID</b>, puis mettre le bot en ligne avec <b>GitHub Actions</b>. À la fin, ton bot répond tout seul depuis ton numéro. <b>Bonus gratuit</b> : les <b>appels vocaux</b> (.aicall) et la <b>recherche Internet</b> (.web) marchent sans clé NVIDIA — tu peux ajouter des clés gratuites Z.ai / Groq / Gemini (facultatif, sans carte) pour les appels.</p>
+        <p>Tu vas créer compte GitHub, obtenir une « clé » IA NVIDIA (pour le chat, la vision et les images), connecter ton WhatsApp ici pour récupérer ton <b>SESSION_ID</b>, puis mettre le bot en ligne avec <b>GitHub Actions</b>. À la fin, ton bot répond tout seul depuis ton numéro. <b>Bonus gratuit</b> : les <b>appels vocaux</b> (.aicall, programmables), les <b>notes vocales</b> (.vocal) et la <b>recherche Internet</b> (.web) marchent sans clé NVIDIA — tu peux ajouter des clés gratuites Z.ai / Groq / Gemini (facultatif, sans carte) pour les appels et l'écoute. Le tableau ci-dessous résume <b>quelle clé sert à quoi</b>.</p>
+      </div>
+
+      <div id="cles" class="keys" data-reveal>
+        <div class="keys-head">
+          <p class="kicker">Quelle clé pour quoi ?</p>
+          <h3>Une seule clé <span class="grad">obligatoire</span> : NVIDIA. Tout le reste est gratuit et facultatif.</h3>
+          <p class="muted">Toutes les clés se collent au même endroit : dans ton dépôt GitHub, <b>Settings → Secrets and variables → Actions → « New repository secret »</b> (étape 5). Tu peux commencer sans les clés facultatives et les ajouter plus tard : le bot les prend en compte au redémarrage suivant.</p>
+        </div>
+        <div class="keys-grid">
+          <div class="key-card must">
+            <span class="key-badge">Obligatoire</span>
+            <div class="key-ico">🤖</div>
+            <h4>NVIDIA <code>NVIDIA_API_KEY</code></h4>
+            <p class="key-for">Chat, vision, images et vidéos</p>
+            <ul>
+              <li>Le « cerveau » des discussions : assistant <code>.ai</code>, réponses à ta place <code>.meai</code>, description des images, génération d'images et de vidéos.</li>
+              <li>Commence par <code>nvapi-</code>, gratuite sur <a href="https://build.nvidia.com" target="_blank" rel="noopener noreferrer">build.nvidia.com</a> (étape 2).</li>
+            </ul>
+          </div>
+          <div class="key-card">
+            <span class="key-badge free">Gratuite · facultative</span>
+            <div class="key-ico">🧠</div>
+            <h4>Z.ai <code>ZAI_API_KEY</code></h4>
+            <p class="key-for">Le cerveau pendant les appels</p>
+            <ul>
+              <li>Répond à voix haute au téléphone (GLM Flash, rapide et gratuit). Sans elle, les appels basculent sur Gemini puis sur ton modèle NVIDIA.</li>
+              <li>Sur <a href="https://z.ai" target="_blank" rel="noopener noreferrer">z.ai</a>.</li>
+            </ul>
+          </div>
+          <div class="key-card">
+            <span class="key-badge free">Gratuite · facultative</span>
+            <div class="key-ico">👂</div>
+            <h4>Groq <code>GROQ_API_KEY</code></h4>
+            <p class="key-for">L'écoute : Whisper</p>
+            <ul>
+              <li>Transcrit ce que disent tes interlocuteurs au téléphone <b>et les notes vocales reçues</b>. Sans elle : Gemini, puis whisper.cpp hors ligne (plus lent).</li>
+              <li>Sur <a href="https://console.groq.com" target="_blank" rel="noopener noreferrer">console.groq.com</a>.</li>
+            </ul>
+          </div>
+          <div class="key-card">
+            <span class="key-badge free">Gratuite · facultative</span>
+            <div class="key-ico">🛟</div>
+            <h4>Gemini <code>GEMINI_API_KEY</code></h4>
+            <p class="key-for">Le secours des appels et de l'écoute</p>
+            <ul>
+              <li>Prend le relais quand Z.ai ou Groq sont indisponibles ou à court de quota (Flash-Lite pour répondre, Transcribe pour écouter).</li>
+              <li>Sur <a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer">aistudio.google.com</a>.</li>
+            </ul>
+          </div>
+          <div class="key-card no">
+            <span class="key-badge none">Aucune clé</span>
+            <div class="key-ico">🔎</div>
+            <h4>Recherche Internet <code>.web</code></h4>
+            <p class="key-for">Dans le chat et pendant les appels</p>
+            <ul>
+              <li>Interroge directement DuckDuckGo, Bing et Wikipédia : rien à créer, marche avec tous les modèles, même NVIDIA, et pendant les appels (« cherche sur Internet… »).</li>
+            </ul>
+          </div>
+          <div class="key-card">
+            <span class="key-badge opt">Facultative</span>
+            <div class="key-ico">💾</div>
+            <h4>MongoDB <code>MONGODB_URI</code></h4>
+            <p class="key-for">Mémoire et programmations durables</p>
+            <ul>
+              <li>Sans elle, la mémoire des discussions, les réglages et les programmations repartent de zéro à chaque redémarrage (~6 h sur GitHub Actions).</li>
+            </ul>
+          </div>
+        </div>
       </div>
 
       <div class="guide">
@@ -311,6 +476,18 @@
               <li>Valide l'email reçu (code à 6 chiffres). C'est tout.</li>
             </ol>
             <div class="callout"><b>💡 C'est quoi GitHub ?</b><p>Une « bibliothèque de code » en ligne. GitHub Actions (étape 5) fait tourner le bot directement depuis ton dépôt, sans autre hébergeur.</p></div>
+            <div class="fig" aria-hidden="true">
+              <div class="fig-win">
+                <div class="fig-bar"><i></i><i></i><i></i><span>github.com/signup</span></div>
+                <div class="fig-body">
+                  <div class="fig-field"><small>Email</small><span>toi@exemple.fr</span></div>
+                  <div class="fig-field"><small>Mot de passe</small><span>••••••••••</span></div>
+                  <div class="fig-field"><small>Nom d'utilisateur</small><span>tonpseudo</span></div>
+                  <div class="fig-btn">Créer mon compte →</div>
+                </div>
+              </div>
+              <p class="fig-cap">Un formulaire, un email à valider : ton compte GitHub est prêt.</p>
+            </div>
           </div></li>
 
           <li data-reveal><span class="tl-dot">2</span><div class="tl-card glass">
@@ -322,7 +499,18 @@
               <li>Clique sur le bouton <b>« Get API Key »</b> (en haut à droite de la page du modèle).</li>
               <li>Une clé <code>nvapi-…</code> s'affiche : clique pour la <b>copier</b> et colle-la dans un endroit sûr (une note). Tu en auras besoin à l'étape 5.</li>
             </ol>
-            <div class="callout"><b>🔐 Important</b><p>Ne partage jamais cette clé. C'est elle qui « paie » l'IA du chat (avec ton quota gratuit). Si tu la perds, tu peux en régénérer une au même endroit.</p><p>📞 <b>Appels vocaux</b> : ils n'utilisent <b>pas</b> NVIDIA. Ils sont gratuits avec les clés facultatives Z.ai (cerveau), Groq (écoute) et Gemini (secours), à créer sur <a href="https://z.ai" target="_blank" rel="noopener noreferrer">z.ai</a>, <a href="https://console.groq.com" target="_blank" rel="noopener noreferrer">console.groq.com</a> et <a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer">aistudio.google.com</a> (compte gratuit, sans carte). Sans elles, les appels basculent sur l'écoute hors ligne et le modèle NVIDIA.</p></div>
+            <div class="callout"><b>🔐 Important</b><p>Ne partage jamais cette clé. C'est elle qui « paie » l'IA du chat (avec ton quota gratuit). Si tu la perds, tu peux en régénérer une au même endroit.</p><p>📞 <b>Appels vocaux et notes vocales</b> : ils n'utilisent <b>pas</b> NVIDIA. Ils sont gratuits avec les clés facultatives Z.ai (cerveau), Groq (écoute) et Gemini (secours), à créer sur <a href="https://z.ai" target="_blank" rel="noopener noreferrer">z.ai</a>, <a href="https://console.groq.com" target="_blank" rel="noopener noreferrer">console.groq.com</a> et <a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer">aistudio.google.com</a> (compte gratuit, sans carte). Sans elles, les appels et les notes vocales basculent sur l'écoute hors ligne et le modèle NVIDIA.</p></div>
+            <div class="fig" aria-hidden="true">
+              <div class="fig-win">
+                <div class="fig-bar"><i></i><i></i><i></i><span>build.nvidia.com</span></div>
+                <div class="fig-body">
+                  <div class="fig-search">🔍 <span>Nemotron</span></div>
+                  <div class="fig-row"><span class="fig-model">🧠 Nemotron 3 Nano Omni</span><span class="fig-btn sm">Get API Key</span></div>
+                  <div class="fig-key"><span>nvapi-••••••••••••••••</span><b>📋 Copié !</b></div>
+                </div>
+              </div>
+              <p class="fig-cap">Clique « Get API Key », copie la clé <code>nvapi-…</code> et garde-la pour l'étape 5.</p>
+            </div>
           </div></li>
 
           <li data-reveal><span class="tl-dot">3</span><div class="tl-card glass">
@@ -338,6 +526,14 @@
             </ol>
             <a class="btn btn-ghost btn-sm" href="#connect">Aller à l'appairage →</a>
             <div class="callout"><b>⚠️ Secret</b><p>Le SESSION_ID donne accès à ton WhatsApp. Ne le mets jamais sur GitHub, ne le partage jamais. Tu peux refaire l'appairage ici autant de fois que tu veux.</p></div>
+            <div class="fig" aria-hidden="true">
+              <div class="fig-wa">
+                <div class="fig-wa-line"><span>📱</span><div><b>WhatsApp → Appareils connectés</b><small>Connecter un appareil → Connecter avec un numéro de téléphone</small></div></div>
+                <div class="fig-wa-arrow">↓</div>
+                <div class="fig-code"><b>K7M2 P9QX</b><small>le code à 8 caractères affiché sur ce site</small></div>
+              </div>
+              <p class="fig-cap">Tape le code dans WhatsApp : la page passe à l'étape suivante et affiche ton SESSION_ID.</p>
+            </div>
           </div></li>
 
           <li data-reveal><span class="tl-dot">4</span><div class="tl-card glass">
@@ -352,6 +548,21 @@
             <div class="callout"><b>💡 « Use this template », c'est quoi ?</b><p>Ça crée une copie indépendante du bot dans ton compte. Tu ne modifies pas l'original. Garde-la <b>publique</b> : tes clés et ton SESSION_ID restent secrets, ils ne sont jamais dans le code.</p></div>
             <div class="codeblock"><pre id="gitCmds"></pre><button class="copy-btn" type="button" data-copy-from="gitCmds">Copier</button></div>
             <p class="field-hint">☝️ Optionnel : ces lignes de commande font la même chose si tu sais utiliser un terminal. Sinon, ignore-les.</p>
+            <div class="fig" aria-hidden="true">
+              <div class="fig-win">
+                <div class="fig-bar"><i></i><i></i><i></i><span>github.com/Chevalier577pro/WhatsApp-ai-bot</span></div>
+                <div class="fig-body">
+                  <div class="fig-row">
+                    <span class="fig-repo">📦 WhatsApp-ai-bot</span>
+                    <span class="fig-btn sm">Use this template</span>
+                    <span class="fig-btn sm ghost">Fork</span>
+                  </div>
+                  <div class="fig-field"><small>Repository name *</small><span>mon-bot-whatsapp</span></div>
+                  <div class="fig-row"><span class="fig-radio on">● Public</span><span class="fig-radio">○ Private</span><span class="fig-btn sm">Create repository</span></div>
+                </div>
+              </div>
+              <p class="fig-cap">« Use this template » → « Create a new repository » → nom + <b>Public</b> → « Create repository ».</p>
+            </div>
           </div></li>
 
           <li data-reveal><span class="tl-dot">5</span><div class="tl-card glass">
@@ -369,10 +580,12 @@
                 <tr><td class="mono">OWNER_NAME</td><td>ton prénom (ex. <code>Alexandre</code>)</td></tr>
                 <tr><td class="mono">BOT_NAME</td><td>le nom de ton assistant (ex. <code>Nova</code>)</td></tr>
                 <tr><td class="mono">ZAI_API_KEY</td><td><i>facultatif</i> — clé gratuite <a href="https://z.ai" target="_blank" rel="noopener noreferrer">z.ai</a> : cerveau des <b>appels vocaux</b></td></tr>
-                <tr><td class="mono">GROQ_API_KEY</td><td><i>facultatif</i> — clé gratuite <a href="https://console.groq.com" target="_blank" rel="noopener noreferrer">console.groq.com</a> : écoute (Whisper) + secours pendant les appels</td></tr>
-                <tr><td class="mono">GEMINI_API_KEY</td><td><i>facultatif</i> — clé gratuite <a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer">aistudio.google.com</a> : secours des appels</td></tr>
+                <tr><td class="mono">GROQ_API_KEY</td><td><i>facultatif</i> — clé gratuite <a href="https://console.groq.com" target="_blank" rel="noopener noreferrer">console.groq.com</a> : écoute (Whisper) des appels et des notes vocales + secours du chat en appel</td></tr>
+                <tr><td class="mono">GEMINI_API_KEY</td><td><i>facultatif</i> — clé gratuite <a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer">aistudio.google.com</a> : secours des appels et de l'écoute (notes vocales comprises)</td></tr>
+                <tr><td class="mono">MONGODB_URI</td><td><i>facultatif</i> — adresse MongoDB gratuite (Atlas) : garde mémoire, réglages et programmations après un redémarrage</td></tr>
               </tbody>
             </table></div>
+            <p class="field-hint">🔑 Un doute sur une clé ? Le tableau <a href="#cles">« Quelle clé pour quoi ? »</a> explique le rôle de chacune.</p>
             <ol class="mini-steps">
               <li>Ouvre l'onglet <b>Actions</b> de ton dépôt. Si GitHub demande de les activer, clique <b>« I understand my workflows, go ahead and enable them »</b>.</li>
               <li>À gauche, choisis <b>« Bot WhatsApp (24h/24) »</b> → bouton <b>« Run workflow »</b> → <b>« Run workflow »</b> (vert).</li>
@@ -388,6 +601,18 @@
               </div>
               <div class="codeblock"><pre id="envOut"></pre><button class="copy-btn" type="button" data-copy-from="envOut">Copier</button></div>
             </div>
+            <div class="fig" aria-hidden="true">
+              <div class="fig-win">
+                <div class="fig-bar"><i></i><i></i><i></i><span>Settings → Secrets and variables → Actions</span></div>
+                <div class="fig-body">
+                  <div class="fig-row"><span class="fig-secret">NVIDIA_API_KEY</span><span class="fig-dots">••••••••••••</span><span class="fig-ok">✓</span></div>
+                  <div class="fig-row"><span class="fig-secret">SESSION_ID</span><span class="fig-dots">WAI~••••••••••</span><span class="fig-ok">✓</span></div>
+                  <div class="fig-row"><span class="fig-secret">GROQ_API_KEY</span><span class="fig-dots">gsk_••••••••</span><span class="fig-tag">facultatif</span></div>
+                  <div class="fig-btn">+ New repository secret</div>
+                </div>
+              </div>
+              <p class="fig-cap">Un secret par ligne (Name exact + valeur), puis onglet <b>Actions</b> → « Bot WhatsApp (24h/24) » → <b>Run workflow ▶</b>.</p>
+            </div>
           </div></li>
 
           <li data-reveal><span class="tl-dot">6</span><div class="tl-card glass">
@@ -398,7 +623,16 @@
               <li>Envoie <code><span class="js-prefix">.</span>ai</code> → tu peux maintenant discuter avec ton IA privée.</li>
               <li>Envoie <code><span class="js-prefix">.</span>menu</code> → un menu numéroté s'ouvre pour tout régler (réponds par un chiffre).</li>
             </ol>
-            <div class="callout"><b>🎉 Bravo</b><p>Ton bot est en ligne et connecté à ton numéro. Dans une autre discussion, <code><span class="js-prefix">.</span>ai</code> le fait répondre à tes contacts, <code><span class="js-prefix">.</span>meai</code> lui fait écrire à ta place. Et pour t'amuser : <code><span class="js-prefix">.</span>calc</code>, <code><span class="js-prefix">.</span>de</code>, <code><span class="js-prefix">.</span>8ball</code>… 📞 <code><span class="js-prefix">.</span>aicall +33612345678</code> l'appelle pour parler à la voix, 🔎 <code><span class="js-prefix">.</span>web météo Paris</code> cherche sur Internet.</p></div>
+            <div class="callout"><b>🎉 Bravo</b><p>Ton bot est en ligne et connecté à ton numéro. Dans une autre discussion, <code><span class="js-prefix">.</span>ai</code> le fait répondre à tes contacts, <code><span class="js-prefix">.</span>meai</code> lui fait écrire à ta place. Et pour t'amuser : <code><span class="js-prefix">.</span>calc</code>, <code><span class="js-prefix">.</span>de</code>, <code><span class="js-prefix">.</span>8ball</code>… 📞 <code><span class="js-prefix">.</span>aicall +33612345678</code> l'appelle pour parler à la voix (ou <code>+33612345678 à 18h</code> pour programmer), 🎙️ <code><span class="js-prefix">.</span>vocal auto</code> la fait répondre en note vocale, 🌙 <code><span class="js-prefix">.</span>nuit 22h-8h</code> la met en silence la nuit, 🔎 <code><span class="js-prefix">.</span>web météo Paris</code> cherche sur Internet.</p></div>
+            <div class="fig" aria-hidden="true">
+              <div class="fig-chat">
+                <div class="b out">.ping</div>
+                <div class="b in">🏓 Pong ! En ligne depuis 12 s.</div>
+                <div class="b out">.ai</div>
+                <div class="b in">🤖 <b>Assistant IA (Nova)</b> : activé ✅<br>Écris-moi ici, je te réponds en privé.</div>
+              </div>
+              <p class="fig-cap">Dans ta discussion « Moi » : <code>.ping</code> répond, <code>.ai</code> active ton IA privée.</p>
+            </div>
           </div></li>
 
           <li data-reveal><span class="tl-dot">7</span><div class="tl-card glass">
@@ -408,6 +642,16 @@
               <li><b>Rester allumé :</b> automatique. Le bot passe le relais à un nouveau run toutes les ~6 h (coupure d'environ 30 s) et un contrôle toutes les 30 min le relance s'il s'est arrêté. Rien à faire.</li>
               <li><b>Arrêter le bot :</b> <b>Settings → Secrets and variables → Actions → onglet Variables</b> → crée <code>HOST_ENABLED</code> = <code>false</code>, puis dans l'onglet Actions annule le run en cours (« Cancel workflow »).</li>
             </ol>
+            <div class="fig" aria-hidden="true">
+              <div class="fig-persist">
+                <div class="fig-pill">🧠 Mémoire</div>
+                <div class="fig-pill">⏰ Programmes</div>
+                <div class="fig-pill">⚙️ Réglages</div>
+                <span class="fig-arrow">→</span>
+                <div class="fig-pill db">🍃 MongoDB <small>MONGODB_URI</small></div>
+              </div>
+              <p class="fig-cap">Avec <code>MONGODB_URI</code>, tout survit aux redémarrages (~6 h) ; sans, tout repart de zéro.</p>
+            </div>
           </div></li>
         </ol>
 
@@ -446,8 +690,9 @@
       <div class="faq" id="faqList">
         <details data-reveal><summary>« Code incorrect » dans WhatsApp</summary><p>Le code expire vite (environ 3 minutes) : redemande un code et saisis-le tout de suite. Vérifie le numéro : indicatif du pays, sans le 0 du début.</p></details>
         <details data-reveal><summary>Est-ce que ce site garde ma session ou lit mes messages ?</summary><p>Non. Ta session vit <b>en mémoire</b> le temps de te montrer le SESSION_ID, puis elle est effacée (10 minutes max, ou dès que tu cliques « J'ai copié »). Aucun identifiant n'est écrit sur disque ou en base, et le site ignore tous les messages. Seules des stats anonymisées (numéros masqués) sont gardées pour l'admin.</p></details>
-        <details data-reveal><summary>Qui héberge mon bot ? Qui paie l'IA ?</summary><p>Toi ! Le bot est open source : tu le fais tourner sur ton propre GitHub Actions (gratuit) avec ta propre clé NVIDIA pour le chat, la vision et les images. Les <b>appels vocaux</b> et la <b>recherche Internet</b> sont gratuits à part : ils marchent avec des clés gratuites facultatives (Z.ai, Groq, Gemini) et sans clé pour la recherche. Ce site ne fait que générer le SESSION_ID.</p></details>
-        <details data-reveal><summary>Les appels vocaux et la recherche Internet sont-ils vraiment gratuits ?</summary><p>Oui. La recherche Internet (.web) interroge directement DuckDuckGo, Bing et Wikipédia : <b>aucune clé, aucun compte</b>, avec tous les modèles et même pendant les appels. Les appels (.aicall / .autoaicall) utilisent la voix Piper sur le serveur GitHub Actions, l'écoute Whisper de Groq (ou Gemini, ou hors ligne) et le modèle gratuit Z.ai GLM Flash : crée simplement les clés gratuites ZAI_API_KEY, GROQ_API_KEY et GEMINI_API_KEY (sans carte bancaire), ou laisse les valeurs par défaut.</p></details>
+        <details data-reveal><summary>Qui héberge mon bot ? Qui paie l'IA ?</summary><p>Toi ! Le bot est open source : tu le fais tourner sur ton propre GitHub Actions (gratuit) avec ta propre clé NVIDIA pour le chat, la vision et les images. Les <b>appels vocaux</b>, les <b>notes vocales</b> et la <b>recherche Internet</b> sont gratuits à part : ils marchent avec des clés gratuites facultatives (Z.ai, Groq, Gemini) et sans clé pour la recherche. Ce site ne fait que générer le SESSION_ID.</p></details>
+        <details data-reveal><summary>Faut-il toutes les clés ? Laquelle est obligatoire ?</summary><p>Une seule : <b>NVIDIA_API_KEY</b> (chat, vision, images, vidéos). Tout le reste est gratuit et facultatif : <b>ZAI_API_KEY</b> (cerveau des appels), <b>GROQ_API_KEY</b> (écoute des appels et des notes vocales), <b>GEMINI_API_KEY</b> (secours), <b>MONGODB_URI</b> (mémoire durable). La recherche Internet <code>.web</code> n'a besoin d'<b>aucune clé</b>. Le tableau <a href="#cles">« Quelle clé pour quoi ? »</a> détaille chaque rôle.</p></details>
+        <details data-reveal><summary>Les appels vocaux, notes vocales et la recherche Internet sont-ils vraiment gratuits ?</summary><p>Oui. La recherche Internet (.web) interroge directement DuckDuckGo, Bing et Wikipédia : <b>aucune clé, aucun compte</b>, avec tous les modèles et même pendant les appels. Les appels (.aicall / .autoaicall) et les notes vocales (.vocal) utilisent la voix Piper sur le serveur GitHub Actions, l'écoute Whisper de Groq (ou Gemini, ou hors ligne) et le modèle gratuit Z.ai GLM Flash : crée simplement les clés gratuites ZAI_API_KEY, GROQ_API_KEY et GEMINI_API_KEY (sans carte bancaire), ou laisse les valeurs par défaut.</p></details>
         <details data-reveal><summary>Mon bot affiche « Déconnecté » ou « Ouvert ailleurs »</summary><p>« Déconnecté » : l'appareil a été retiré dans WhatsApp → refais l'appairage ici et remplace <code>SESSION_ID</code>. « Ouvert ailleurs » : le même SESSION_ID tourne à deux endroits → n'en garde qu'un seul.</p></details>
         <details data-reveal><summary>J'ai perdu mon SESSION_ID</summary><p>Envoie <code><span class="js-prefix">.</span>session</code> dans ta discussion « Moi » : le bot te le renvoie. Sinon refais l'appairage ici (illimité) et remplace le secret SESSION_ID sur GitHub.</p></details>
         <details data-reveal><summary>Le site met du temps à s'ouvrir</summary><p>Le service gratuit s'endort quand personne ne l'utilise : la première visite le réveille (environ une minute). Ton bot à toi reste éveillé 24 h/24 grâce à son auto-ping.</p></details>
@@ -470,7 +715,7 @@
   <div class="container footer-inner">
     <div><b class="js-botname">Nova</b> · Appairage WhatsApp<p class="muted">Service non officiel : utilise-le de façon responsable.<br>Bot open source · aucune session stockée.</p></div>
     <nav aria-label="Liens du pied de page">
-      <a href="#connect">Appairage</a><a href="#commands">Commandes</a><a href="#guide">Installation</a><a href="#faq">FAQ</a>
+      <a href="#connect">Appairage</a><a href="#news">Nouveautés</a><a href="#commands">Commandes</a><a href="#guide">Installation</a><a href="#faq">FAQ</a>
       <a id="repoLink2" href="https://github.com/Chevalier577pro/WhatsApp-ai-bot" target="_blank" rel="noopener noreferrer">GitHub du bot</a>
       <a href="/health" target="_blank" rel="noopener">État du serveur</a><a href="/admin">Espace admin</a>
     </nav>
@@ -479,6 +724,6 @@
 <button class="to-top" id="toTop" type="button" aria-label="Revenir en haut">↑</button>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <script src="/assets/scene.js?v=1" defer></script>
-<script src="/assets/app.js?v=3" defer></script>
+<script src="/assets/app.js?v=4" defer></script>
 </body>
 </html>
