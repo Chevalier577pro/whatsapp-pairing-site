@@ -251,7 +251,7 @@
     state.pair = null; savePair()
   })
 
-  const CAT_EMOJI = { ia: '🤖', modele: '🧠', perso: '🎨', reglages: '⚙️', media: '🎵', compte: '🔑' }
+  const CAT_EMOJI = { ia: '🤖', appels: '📞', modele: '🧠', perso: '🎨', reglages: '⚙️', media: '🎵', prog: '⏰', compte: '🔑', outils: '🧰' }
   function renderCats() {
     const { categories, commands } = state.catalog
     const count = (id) => commands.filter((c) => id === 'all' || c.cat === id).length
@@ -273,7 +273,7 @@
       return '<article class="cmd" style="--i:' + Math.min(i, 20) + '" data-cmd="' + esc(c.cmd) + '">' +
         '<button class="cmd-head" type="button" aria-expanded="false">' +
         '<span class="cmd-emoji" aria-hidden="true">' + (CAT_EMOJI[c.cat] || '•') + '</span>' +
-        '<span><span class="cmd-name">' + p + esc(c.cmd) + '</span><span class="cmd-args">' + esc(c.args) + '</span>' + (c.cat === 'media' ? '<span class="badge-public">ouvert à tous</span>' : '') + '<span class="cmd-short">' + esc(c.short) + '</span></span>' +
+        '<span><span class="cmd-name">' + p + esc(c.cmd) + '</span><span class="cmd-args">' + esc(c.args) + '</span>' + ((c.cat === 'media' || c.cat === 'prog') ? '<span class="badge-public">ouvert à tous</span>' : '') + '<span class="cmd-short">' + esc(c.short) + '</span></span>' +
         '<svg class="cmd-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' +
         '<div class="cmd-body"><div class="cmd-body-inner"><p>' + esc(detail) + '</p>' +
         (c.examples?.length ? '<div class="cmd-ex">' + c.examples.map((x) => '<button class="ex" type="button" data-copy="' + esc(p + x) + '">' + esc(p + x) + '</button>').join('') + '</div>' : '') +
@@ -313,6 +313,10 @@
       'BOT_NAME=' + ($('envBot').value || 'Nova'),
       'OWNER_NAME=' + ($('envOwner').value || ''),
       'TIME_ZONE=' + ($('envTz').value || 'Europe/Paris'),
+      '# Facultatif (appels vocaux gratuits, sans NVIDIA) :',
+      'ZAI_API_KEY=',
+      'GROQ_API_KEY=',
+      'GEMINI_API_KEY=',
       '# Facultatif (mémoire persistante) :',
       'MONGODB_URI=',
     ].join('\n')

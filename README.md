@@ -4,6 +4,11 @@ Site d'appairage **public** du bot [WhatsApp-ai-bot](https://github.com/Chevalie
 n'importe qui génère son **SESSION_ID** ici (code à 8 caractères ou QR code), puis héberge **son propre bot**
 sur son propre **GitHub Actions** avec sa propre clé NVIDIA. Ce dépôt ne contient **que le site**, pas le bot.
 
+Le site présente aussi les **fonctionnalités du bot** (assistant IA, appels vocaux gratuits `.aicall`/`.autoaicall`,
+recherche Internet gratuite `.web`, vision, génération d'images/vidéos, musique…) et un **catalogue complet des
+commandes** (`src/web/public/assets/catalog.json`, 56 commandes réparties en 9 catégories) avec recherche et filtres
+par catégorie.
+
 ## Fonctionnement
 
 - **Pool multi-visiteurs illimité** (`src/pool.js`) : chaque appairage a son socket WhatsApp éphémère et ses identifiants **isolés en RAM** (`MemoryKV`). Aucune limite d'appairages ni de sessions simultanées.
